@@ -79,42 +79,6 @@
       </section>
     </div>
 
-    <details class="card" id="advancedAnalytics" style="margin-top: 16px;">
-      <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
-        <h3 style="margin: 0;">Advanced Analytics</h3>
-        <span class="pill">Toggle</span>
-      </summary>
-      <p class="meta" style="margin-top: 8px;">Open to explore trend detail, channel mix, and rating distribution.</p>
-
-      <div class="main-grid" style="margin-top: 14px;">
-        <section class="card" style="margin: 0;">
-          <h3>14-Day Review Volume</h3>
-          <p class="meta">Blue bars represent daily review scans.</p>
-          <div id="trendWrap"></div>
-        </section>
-
-        <section class="card" style="margin: 0;">
-          <h3>Channel + Sentiment Mix</h3>
-          <p class="meta">Distribution of source channels and star ratings.</p>
-          <div class="split" style="margin-top: 12px;">
-            <div>
-              <h4 style="margin: 0 0 10px; font-family: var(--font-heading); color: var(--text-strong);">Channels</h4>
-              <div id="channelWrap" class="channel-grid"></div>
-            </div>
-            <div>
-              <h4 style="margin: 0 0 10px; font-family: var(--font-heading); color: var(--text-strong);">Ratings</h4>
-              <div id="ratingsWrap" class="channel-grid"></div>
-            </div>
-          </div>
-        </section>
-      </div>
-    </details>
-
-    <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
-      <button class="button ghost" id="resetDemoBtn">Reset Demo Dataset</button>
-      <a class="button ghost" href="review.html?card=AVA001">Open Sample Guest Flow</a>
-      <a class="button ghost" href="../index.html">Back to Marketing Site</a>
-    </div>
   </div>
 
   <script src="demo-mode.js"></script>
@@ -134,10 +98,7 @@
       heroMeta: document.getElementById('heroMeta'),
       weekWindow: document.getElementById('weekWindow'),
       leaderboardWrap: document.getElementById('leaderboardWrap'),
-      feedbackWrap: document.getElementById('feedbackWrap'),
-      trendWrap: document.getElementById('trendWrap'),
-      channelWrap: document.getElementById('channelWrap'),
-      ratingsWrap: document.getElementById('ratingsWrap')
+      feedbackWrap: document.getElementById('feedbackWrap')
     };
 
     function renderThemeLabel() {
@@ -237,61 +198,6 @@
       }).join('');
     }
 
-    function renderTrend(points) {
-      if (!points || points.length === 0) {
-        ui.trendWrap.innerHTML = '<p class="meta">No trend data available.</p>';
-        return;
-      }
-
-      const maxVolume = Math.max(...points.map((point) => point.volume), 1);
-      const bars = points.map((point) => {
-        const height = Math.max(14, Math.round((point.volume / maxVolume) * 145));
-        return `
-          <div>
-            <div class="trend-bar" style="height:${height}px" title="${point.label}: ${point.volume} reviews"></div>
-            <div class="trend-label">${point.label}</div>
-          </div>
-        `;
-      }).join('');
-
-      ui.trendWrap.innerHTML = `<div class="trend-chart">${bars}</div>`;
-    }
-
-    function renderChannels(channels) {
-      const entries = Object.entries(channels || {}).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) {
-        ui.channelWrap.innerHTML = '<p class="meta">No channels captured.</p>';
-        return;
-      }
-
-      const total = entries.reduce((sum, entry) => sum + entry[1], 0) || 1;
-      ui.channelWrap.innerHTML = entries.map(([name, value]) => {
-        const pct = Math.round((value / total) * 100);
-        const safeName = escapeHtml(name);
-        return `
-          <div class="channel-item">
-            <div class="head"><span>${safeName}</span><strong>${value}</strong></div>
-            <div class="progress"><span style="width:${pct}%"></span></div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderRatings(distribution) {
-      const ratings = [5, 4, 3, 2, 1].map((score) => [score, distribution?.[score] || 0]);
-      const maxValue = Math.max(...ratings.map((item) => item[1]), 1);
-
-      ui.ratingsWrap.innerHTML = ratings.map(([score, count]) => {
-        const pct = Math.round((count / maxValue) * 100);
-        return `
-          <div class="channel-item">
-            <div class="head"><span>${score} stars</span><strong>${count}</strong></div>
-            <div class="progress"><span style="width:${pct}%"></span></div>
-          </div>
-        `;
-      }).join('');
-    }
-
     function renderDashboard() {
       const data = RateTapDemo.getDashboardData();
       const weekStart = new Date(data.stats.weekStart);
@@ -320,9 +226,6 @@
 
       renderLeaderboard(data.leaderboard);
       renderFeedback(data.recentFeedback);
-      renderTrend(data.analytics.dailyTrend);
-      renderChannels(data.analytics.channelBreakdown);
-      renderRatings(data.analytics.ratingDistribution);
     }
 
     document.getElementById('themeToggle').addEventListener('click', () => {
@@ -331,13 +234,6 @@
     });
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
-      renderDashboard();
-    });
-
-    document.getElementById('resetDemoBtn').addEventListener('click', () => {
-      const confirmed = window.confirm('Reset demo data to the original seeded sample?');
-      if (!confirmed) return;
-      RateTapDemo.resetDemoData();
       renderDashboard();
     });
 

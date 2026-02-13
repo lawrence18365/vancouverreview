@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes" />
-  <title>Private Feedback | Harbor Blue Bistro</title>
+  <title>Direct Feedback | Harbor Blue Bistro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -154,34 +154,10 @@
       color: var(--text-muted);
     }
 
-    .demo-preview {
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--panel);
-      overflow: hidden;
-    }
-
-    .demo-preview summary {
-      padding: 10px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text-body);
-      list-style: none;
-    }
-
-    .demo-preview summary::-webkit-details-marker { display: none; }
-
-    .demo-preview pre {
-      margin: 0;
-      padding: 12px;
-      border-top: 1px solid var(--line-soft);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      color: var(--text-body);
-      background: var(--panel-soft);
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     @media (max-width: 760px) {
@@ -213,6 +189,10 @@
       .done-panel {
         padding: 13px;
       }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 420px) {
@@ -240,6 +220,16 @@
           <p class="feedback-subhead">Please tell us what happened.</p>
 
           <form id="feedbackForm" class="form-grid" style="margin-top: 16px;">
+            <div class="meta-grid">
+              <div>
+                <label class="input-label" for="guestName">Name</label>
+                <input id="guestName" type="text" placeholder="Your name">
+              </div>
+              <div>
+                <label class="input-label" for="guestEmail">Email</label>
+                <input id="guestEmail" type="email" placeholder="you@email.com">
+              </div>
+            </div>
             <textarea id="feedbackText" placeholder="Share any details you'd like us to know..."></textarea>
             <button class="button primary" type="submit" id="submitBtn">Send</button>
           </form>
@@ -248,13 +238,8 @@
         <div id="doneSection" class="done-panel hidden">
           <div class="done-icon" aria-hidden="true">✓</div>
           <h2>Thank you.</h2>
-          <p>Your feedback has been sent privately to our manager.</p>
+          <p>Your feedback has been sent directly to our manager.</p>
           <p class="done-micro">We read every message.</p>
-
-          <details class="demo-preview" id="demoPreview">
-            <summary>Demo: Notification sent ▾</summary>
-            <pre id="notificationPreview"></pre>
-          </details>
         </div>
       </section>
     </div>
@@ -271,14 +256,11 @@
       feedbackEntry: document.getElementById('feedbackEntry'),
       form: document.getElementById('feedbackForm'),
       submitBtn: document.getElementById('submitBtn'),
+      guestName: document.getElementById('guestName'),
+      guestEmail: document.getElementById('guestEmail'),
       feedbackText: document.getElementById('feedbackText'),
-      doneSection: document.getElementById('doneSection'),
-      notificationPreview: document.getElementById('notificationPreview')
+      doneSection: document.getElementById('doneSection')
     };
-
-    function stars(value) {
-      return '★'.repeat(value) + '☆'.repeat(5 - value);
-    }
 
     ui.feedbackText.addEventListener('input', () => {
       ui.feedbackText.style.height = 'auto';
@@ -295,6 +277,8 @@
         rating,
         cardCode,
         staffName: staffNameFromQuery || '',
+        customerName: ui.guestName.value.trim(),
+        customerEmail: ui.guestEmail.value.trim(),
         issueCategory: '',
         feedback: ui.feedbackText.value.trim(),
         needsReply: false,
@@ -309,24 +293,6 @@
         alert(result.message || 'Could not send feedback.');
         return;
       }
-
-      const preview = result.preview || {
-        channelLabel: 'Slack (preview)',
-        title: 'New Guest Feedback',
-        rating,
-        issue: 'General',
-        message: payload.feedback || 'No written message provided.',
-        replyRequested: 'No'
-      };
-
-      ui.notificationPreview.textContent = [
-        preview.channelLabel,
-        preview.title,
-        `Rating: ${preview.rating}/5`,
-        `Issue: ${preview.issue}`,
-        `Message: "${preview.message}"`,
-        `Reply requested: ${preview.replyRequested}`
-      ].join('\n');
 
       ui.feedbackEntry.classList.add('hidden');
       ui.doneSection.classList.remove('hidden');

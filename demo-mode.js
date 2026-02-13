@@ -271,7 +271,7 @@
 
     const thisWeekReviews = state.reviews.filter((item) => new Date(item.timestamp) >= weekStart);
     const weeklyGoogle = thisWeekReviews.filter((item) => item.rating >= threshold);
-    const weeklyPrivate = thisWeekReviews.filter((item) => item.rating < threshold);
+    const weeklyDirect = thisWeekReviews.filter((item) => item.rating < threshold);
 
     const totalReviews = state.reviews.length;
     const allGoogle = state.reviews.filter((item) => item.rating >= threshold).length;
@@ -381,7 +381,7 @@
       stats: {
         thisWeekReviews: thisWeekReviews.length,
         googleReviews: weeklyGoogle.length,
-        problemsCaught: weeklyPrivate.length,
+        problemsCaught: weeklyDirect.length,
         totalReviews,
         totalGoogleReviews: allGoogle,
         activeStaff,

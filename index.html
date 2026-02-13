@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harbor Blue Bistro Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo-ui.css">
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --bg-gradient: none;
+      --panel: #ffffff;
+      --panel-soft: #ffffff;
+      --text-strong: #111827;
+      --text-body: #374151;
+      --text-muted: #6b7280;
+      --accent: #1f2937;
+      --accent-ink: #ffffff;
+      --line: #e5e7eb;
+      --line-soft: #eef2f7;
+      --shadow-md: 0 10px 24px rgba(17, 24, 39, 0.08);
+      --shadow-sm: 0 3px 10px rgba(17, 24, 39, 0.06);
+    }
+
+    .launch {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+    .launch h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--text-strong);
+      letter-spacing: -0.02em;
+    }
+    .launch p {
+      margin: 0;
+      color: var(--text-body);
+    }
+    .launch-links {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .launch .button {
+      width: 100%;
+      justify-content: center;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .note {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell center-wrap">
+    <section class="card launch">
+      <h1>Harbor Blue Bistro Demo</h1>
+      <p>Open the flows below for live demos.</p>
+
+      <div class="launch-links">
+        <a class="button primary" href="review.html?card=AVA001">Open Guest Flow</a>
+        <a class="button" href="dashboard.html">Open Dashboard</a>
+        <a class="button" href="admin.html">Open Admin</a>
+      </div>
+
+      <p class="note">Direct link to guest demo card: <code>review.html?card=AVA001</code></p>
+    </section>
+  </div>
+</body>
+</html>

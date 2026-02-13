@@ -31,7 +31,7 @@
       --press-scale: 1.03;
     }
 
-    .review-card.private-mode {
+    .review-card.direct-mode {
       border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
       box-shadow: 0 12px 24px rgba(2, 16, 44, 0.22);
     }
@@ -212,25 +212,29 @@
       background: color-mix(in srgb, var(--panel) 86%, var(--panel-soft) 14%);
     }
 
-    .private-segment {
+    .direct-segment {
       opacity: 1;
       transform: translateY(0);
     }
 
-    .private-segment-text {
+    .direct-segment-meta {
       --segment-delay: 0ms;
     }
 
-    .private-segment-cta {
-      --segment-delay: 64ms;
+    .direct-segment-text {
+      --segment-delay: 36ms;
     }
 
-    #stepPrivate.staggering .private-segment {
+    .direct-segment-cta {
+      --segment-delay: 72ms;
+    }
+
+    #stepDirect.staggering .direct-segment {
       opacity: 0;
       transform: translateY(var(--step-offset));
     }
 
-    #stepPrivate.staggering .private-segment.animate {
+    #stepDirect.staggering .direct-segment.animate {
       animation: step-in var(--step-duration) var(--step-ease) both;
       animation-delay: var(--segment-delay, 0ms);
     }
@@ -249,22 +253,28 @@
       line-height: 1.42;
     }
 
-    .private-form {
+    .direct-form {
       margin-top: 16px;
       gap: 16px;
     }
 
-    .private-tone h2 {
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .direct-tone h2 {
       font-size: 1rem;
       font-weight: 700;
     }
 
-    .private-tone p {
+    .direct-tone p {
       font-size: 0.9rem;
       color: var(--text-muted);
     }
 
-    .private-textarea {
+    .direct-textarea {
       min-height: 140px;
       padding: 14px 16px;
       border-radius: 13px;
@@ -274,7 +284,7 @@
       overflow: hidden;
     }
 
-    #sendPrivateBtn {
+    #sendDirectBtn {
       margin-top: 16px;
       width: 100%;
       min-height: 48px;
@@ -368,38 +378,6 @@
       color: var(--text-muted);
     }
 
-    .demo-preview {
-      margin-top: 12px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--panel);
-      overflow: hidden;
-    }
-
-    .demo-preview summary {
-      padding: 10px 12px;
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--text-body);
-      list-style: none;
-    }
-
-    .demo-preview summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .demo-preview pre {
-      margin: 0;
-      padding: 12px;
-      border-top: 1px solid var(--line-soft);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      color: var(--text-body);
-      background: var(--panel-soft);
-    }
-
     @media (max-width: 760px) {
       .review-card {
         padding: 20px 14px;
@@ -436,7 +414,7 @@
         padding: 18px 14px;
       }
 
-      .private-textarea {
+      .direct-textarea {
         min-height: 132px;
       }
 
@@ -444,8 +422,12 @@
         min-height: 44px;
       }
 
-      .private-form {
+      .direct-form {
         gap: 16px;
+      }
+
+      .meta-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -508,7 +490,7 @@
           <h1 class="title" id="screenTitle">How was everything tonight?</h1>
           <p class="subtitle" id="screenSubtitle">Tap a star to rate your visit.</p>
           <p class="privacy-line" id="screenPrivacy">We read every note. If something could've been better, you can tell
-            us privately.</p>
+            us directly.</p>
         </div>
 
         <div class="step-viewport" id="stepViewport">
@@ -532,18 +514,29 @@
             </div>
           </div>
 
-          <div id="stepPrivate" class="step">
-            <div class="flow-card private-tone">
-              <h2 id="privateTitle">Thank you — we're sorry it wasn't perfect.</h2>
-              <p id="privateBody">Please tell us what happened.</p>
+          <div id="stepDirect" class="step">
+            <div class="flow-card direct-tone">
+              <h2 id="directTitle">Thank you — we're sorry it wasn't perfect.</h2>
+              <p id="directBody">Please tell us what happened.</p>
 
-              <form id="privateForm" class="form-grid private-form">
-                <div class="private-segment private-segment-text">
-                  <textarea id="feedbackText" class="private-textarea"
+              <form id="directForm" class="form-grid direct-form">
+                <div class="direct-segment direct-segment-meta meta-grid">
+                  <div>
+                    <label class="input-label" for="guestName">Name</label>
+                    <input id="guestName" type="text" placeholder="Your name">
+                  </div>
+                  <div>
+                    <label class="input-label" for="guestEmail">Email</label>
+                    <input id="guestEmail" type="email" placeholder="you@email.com">
+                  </div>
+                </div>
+
+                <div class="direct-segment direct-segment-text">
+                  <textarea id="feedbackText" class="direct-textarea"
                     placeholder="Share any details you'd like us to know..."></textarea>
                 </div>
 
-                <button class="button primary private-segment private-segment-cta" type="submit" id="sendPrivateBtn">Send</button>
+                <button class="button primary direct-segment direct-segment-cta" type="submit" id="sendDirectBtn">Send</button>
               </form>
             </div>
           </div>
@@ -552,13 +545,8 @@
             <div class="done-panel">
               <div class="done-icon" aria-hidden="true">✓</div>
               <h2>Thank you.</h2>
-              <p>Your feedback has been sent privately to our manager.</p>
+              <p>Your feedback has been sent directly to our manager.</p>
               <p class="done-micro">You can close this page anytime.</p>
-
-              <details class="demo-preview" id="demoPreview">
-                <summary>Demo: Notification sent ▾</summary>
-                <pre id="notificationPreview"></pre>
-              </details>
             </div>
           </div>
         </div>
@@ -583,18 +571,18 @@
       5: 'Excellent'
     };
 
-    const PRIVATE_VARIANT = 'minimal';
+    const DIRECT_VARIANT = 'minimal';
     const COPY_WHITELIST = Object.freeze({
       minimal: Object.freeze({
-        privateTitle: "Thank you — we're sorry it wasn't perfect.",
-        privateBody: 'Please tell us what happened.',
+        directTitle: "Thank you — we're sorry it wasn't perfect.",
+        directBody: 'Please tell us what happened.',
         feedbackPlaceholder: "Share any details you'd like us to know...",
         sendButton: 'Send'
       })
     });
-    const privateCopy = COPY_WHITELIST[PRIVATE_VARIANT];
-    if (!privateCopy) {
-      throw new Error(`Unsupported private flow variant: ${PRIVATE_VARIANT}`);
+    const directCopy = COPY_WHITELIST[DIRECT_VARIANT];
+    if (!directCopy) {
+      throw new Error(`Unsupported direct flow variant: ${DIRECT_VARIANT}`);
     }
 
     const ui = {
@@ -602,23 +590,24 @@
       venueLine: document.getElementById('venueLine'),
       introBlock: document.getElementById('introBlock'),
       screenPrivacy: document.getElementById('screenPrivacy'),
-      privateTitle: document.getElementById('privateTitle'),
-      privateBody: document.getElementById('privateBody'),
+      directTitle: document.getElementById('directTitle'),
+      directBody: document.getElementById('directBody'),
       ratingLabel: document.getElementById('ratingLabel'),
       stepViewport: document.getElementById('stepViewport'),
       stepRate: document.getElementById('stepRate'),
-      stepPrivate: document.getElementById('stepPrivate'),
+      stepDirect: document.getElementById('stepDirect'),
       stepDone: document.getElementById('stepDone'),
       starContainer: document.getElementById('starContainer'),
-      privateForm: document.getElementById('privateForm'),
+      directForm: document.getElementById('directForm'),
+      guestName: document.getElementById('guestName'),
+      guestEmail: document.getElementById('guestEmail'),
       feedbackText: document.getElementById('feedbackText'),
-      sendPrivateBtn: document.getElementById('sendPrivateBtn'),
-      notificationPreview: document.getElementById('notificationPreview')
+      sendDirectBtn: document.getElementById('sendDirectBtn')
     };
 
     const steps = {
       rate: ui.stepRate,
-      private: ui.stepPrivate,
+      direct: ui.stepDirect,
       done: ui.stepDone
     };
 
@@ -626,7 +615,7 @@
     let hoveredRating = null;
     let currentStep = 'rate';
     let transitionToken = 0;
-    let privateStaggerTimer = null;
+    let directStaggerTimer = null;
     let ratingLocked = false;
 
     const motion = {
@@ -634,7 +623,7 @@
       tapPause: () => (reducedMotionQuery.matches ? 85 : 120),
       postTapRedirect: () => (reducedMotionQuery.matches ? 100 : 180),
       submitHold: () => (reducedMotionQuery.matches ? 340 : 460),
-      privateFocusDelay: () => (reducedMotionQuery.matches ? 0 : 90)
+      directFocusDelay: () => (reducedMotionQuery.matches ? 0 : 90)
     };
 
     function wait(ms) {
@@ -652,15 +641,15 @@
       const business = RateTapDemo.getBusiness();
       ui.venueLine.textContent = business.name || 'Harbor Blue Bistro';
       if (staffName) {
-        ui.screenPrivacy.textContent = `We read every note. If something could've been better, you can tell us privately.`;
+        ui.screenPrivacy.textContent = `We read every note. If something could've been better, you can tell us directly.`;
       }
     }
 
-    function applyPrivateCopy() {
-      ui.privateTitle.textContent = privateCopy.privateTitle;
-      ui.privateBody.textContent = privateCopy.privateBody;
-      ui.feedbackText.placeholder = privateCopy.feedbackPlaceholder;
-      ui.sendPrivateBtn.textContent = privateCopy.sendButton;
+    function applyDirectCopy() {
+      ui.directTitle.textContent = directCopy.directTitle;
+      ui.directBody.textContent = directCopy.directBody;
+      ui.feedbackText.placeholder = directCopy.feedbackPlaceholder;
+      ui.sendDirectBtn.textContent = directCopy.sendButton;
     }
 
     function setStars(displayRating) {
@@ -681,21 +670,21 @@
       ui.ratingLabel.textContent = current ? ratingMap[current] : 'Tap a star to rate your visit';
     }
 
-    function runPrivateStagger() {
+    function runDirectStagger() {
       if (motion.isReduced()) return;
-      const segments = ui.stepPrivate.querySelectorAll('.private-segment');
+      const segments = ui.stepDirect.querySelectorAll('.direct-segment');
       if (!segments.length) return;
 
-      window.clearTimeout(privateStaggerTimer);
-      ui.stepPrivate.classList.add('staggering');
+      window.clearTimeout(directStaggerTimer);
+      ui.stepDirect.classList.add('staggering');
       segments.forEach((segment) => {
         segment.classList.remove('animate');
         void segment.offsetWidth;
         segment.classList.add('animate');
       });
 
-      privateStaggerTimer = window.setTimeout(() => {
-        ui.stepPrivate.classList.remove('staggering');
+      directStaggerTimer = window.setTimeout(() => {
+        ui.stepDirect.classList.remove('staggering');
         segments.forEach((segment) => segment.classList.remove('animate'));
       }, getStepDuration() + 140);
     }
@@ -737,7 +726,7 @@
       currentStep = stepName;
       ui.stepViewport.style.minHeight = '';
 
-      if (stepName === 'private') runPrivateStagger();
+      if (stepName === 'direct') runDirectStagger();
     }
 
     function redirectFiveStar() {
@@ -771,9 +760,9 @@
         return;
       }
 
-      ui.reviewCard.classList.add('private-mode');
-      await showStep('private');
-      await wait(motion.privateFocusDelay());
+      ui.reviewCard.classList.add('direct-mode');
+      await showStep('direct');
+      await wait(motion.directFocusDelay());
       ui.feedbackText.focus({ preventScroll: true });
       ratingLocked = false;
     }
@@ -801,16 +790,18 @@
       ui.feedbackText.style.height = `${Math.max(140, ui.feedbackText.scrollHeight)}px`;
     });
 
-    ui.privateForm.addEventListener('submit', async (event) => {
+    ui.directForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      ui.sendPrivateBtn.disabled = true;
-      ui.sendPrivateBtn.classList.add('loading');
+      ui.sendDirectBtn.disabled = true;
+      ui.sendDirectBtn.classList.add('loading');
 
       const payload = {
         rating: selectedRating || 4,
         cardCode,
         staffName: staffName || '',
+        customerName: ui.guestName.value.trim(),
+        customerEmail: ui.guestEmail.value.trim(),
         issueCategory: '',
         feedback: ui.feedbackText.value.trim(),
         needsReply: false,
@@ -822,39 +813,21 @@
 
       const result = RateTapDemo.submitFeedback(payload);
       if (!result.success) {
-        ui.sendPrivateBtn.disabled = false;
-        ui.sendPrivateBtn.classList.remove('loading');
+        ui.sendDirectBtn.disabled = false;
+        ui.sendDirectBtn.classList.remove('loading');
         alert(result.message || 'Could not send feedback.');
         return;
       }
-
-      const preview = result.preview || {
-        channelLabel: 'Slack (preview)',
-        title: `New Guest Feedback — ${ui.venueLine.textContent}`,
-        rating: payload.rating,
-        issue: payload.issueCategory || 'General',
-        message: payload.feedback || 'No written message provided.',
-        replyRequested: 'No'
-      };
-
-      ui.notificationPreview.textContent = [
-        preview.channelLabel,
-        preview.title,
-        `Rating: ${preview.rating}/5`,
-        `Issue: ${preview.issue}`,
-        `Message: "${preview.message}"`,
-        `Reply requested: ${preview.replyRequested}`
-      ].join('\n');
 
       await showStep('done');
     });
 
     setBrand();
-    applyPrivateCopy();
-    if (previewMode === 'private') {
+    applyDirectCopy();
+    if (previewMode === 'direct') {
       selectedRating = 4;
-      ui.reviewCard.classList.add('private-mode');
-      showStep('private', { immediate: true });
+      ui.reviewCard.classList.add('direct-mode');
+      showStep('direct', { immediate: true });
     } else if (previewMode === 'done') {
       showStep('done', { immediate: true });
     }
