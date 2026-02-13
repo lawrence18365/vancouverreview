@@ -20,7 +20,6 @@
         </div>
       </div>
       <div class="controls mobile-stack">
-        <span class="pill">Demo Data Mode</span>
         <button class="button" id="themeToggle">Switch Theme</button>
         <button class="button" id="refreshBtn">Refresh</button>
         <a href="admin.html" class="button primary">Manage Team</a>
@@ -45,8 +44,8 @@
         <div class="hint">Sent to Google profile</div>
       </article>
       <article class="stat">
-        <div class="label">Private Recoveries</div>
-        <div class="value" id="privateRecoveries">-</div>
+        <div class="label">Direct Recoveries</div>
+        <div class="value" id="directRecoveries">-</div>
         <div class="hint">Captured for internal follow-up</div>
       </article>
       <article class="stat">
@@ -75,7 +74,7 @@
 
       <section class="card">
         <h3>Recent Guest Feedback</h3>
-        <p class="meta">Private comments captured below public threshold.</p>
+        <p class="meta">Direct comments captured below public threshold.</p>
         <div class="feedback-list" id="feedbackWrap"></div>
       </section>
     </div>
@@ -126,7 +125,7 @@
       brandSubtitle: document.getElementById('brandSubtitle'),
       thisWeekReviews: document.getElementById('thisWeekReviews'),
       googleReviews: document.getElementById('googleReviews'),
-      privateRecoveries: document.getElementById('privateRecoveries'),
+      directRecoveries: document.getElementById('directRecoveries'),
       avgRating: document.getElementById('avgRating'),
       conversionRate: document.getElementById('conversionRate'),
       pendingFeedback: document.getElementById('pendingFeedback'),
@@ -210,7 +209,7 @@
 
     function renderFeedback(items) {
       if (!items || items.length === 0) {
-        ui.feedbackWrap.innerHTML = '<p class="meta">No private feedback pending.</p>';
+        ui.feedbackWrap.innerHTML = '<p class="meta">No direct feedback pending.</p>';
         return;
       }
 
@@ -303,7 +302,7 @@
 
       ui.thisWeekReviews.textContent = data.stats.thisWeekReviews;
       ui.googleReviews.textContent = data.stats.googleReviews;
-      ui.privateRecoveries.textContent = data.stats.problemsCaught;
+      ui.directRecoveries.textContent = data.stats.problemsCaught;
       ui.avgRating.textContent = data.stats.averageRating.toFixed(1);
       ui.conversionRate.textContent = `${data.stats.conversionRate}%`;
       ui.pendingFeedback.textContent = data.stats.pendingFeedback;
