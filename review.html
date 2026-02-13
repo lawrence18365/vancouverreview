@@ -1,343 +1,865 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes" />
-  <title>La Estancia · Reseña</title>
+  <title>Share Your Visit | Harbor Blue Bistro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="demo-ui.css">
   <style>
-    :root {
-      --bg: #0a0908;
-      --bg-gradient: radial-gradient(circle at top, #1c1a18 0%, #0e0d0c 55%, #050505 100%);
-      --card: rgba(12, 11, 10, 0.6);
-      --border: rgba(255, 214, 142, 0.25);
-      --gold: #e6c07b;
-      --text: #f5f1ea;
-      --muted: rgba(245, 241, 234, 0.7);
+    .review-shell {
+      width: min(860px, 100%);
+      margin: 0 auto;
     }
-    * {
-      box-sizing: border-box;
+
+    .review-card {
+      width: min(860px, 100%);
+      padding: 30px 28px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: border-color 240ms var(--step-ease), box-shadow 240ms var(--step-ease);
+      animation: review-rise 340ms var(--step-ease) both;
+      --step-duration: 240ms;
+      --step-ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --step-offset: 5px;
+      --press-scale: 1.03;
     }
-    html {
-      background: var(--bg);
-      overflow-x: hidden;
+
+    .review-card.private-mode {
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+      box-shadow: 0 12px 24px rgba(2, 16, 44, 0.22);
     }
-    body {
+
+    @keyframes review-rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .review-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -90px;
+      width: 360px;
+      height: 260px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .venue-line {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .title {
       margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      padding: 20px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overscroll-behavior: none;
-      overflow-x: hidden;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.04;
+      color: var(--text-strong);
+      letter-spacing: -0.03em;
+      font-weight: 760;
     }
-    .card {
-      width: min(460px, 100%);
-      background: linear-gradient(160deg, rgba(15,14,13,0.85), rgba(6,6,6,0.35));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 24px 22px;
-      text-align: center;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      animation: rise 600ms ease-out;
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 1.03rem;
+      color: var(--text-body);
+      line-height: 1.45;
+      max-width: 720px;
     }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .logo {
-      width: 160px;
-      height: auto;
-      margin: 0 auto 16px;
-      display: block;
-      border-radius: 999px;
-      border: 1px solid rgba(230,192,123,0.28);
-      background: rgba(0,0,0,0.3);
-    }
-    h1 {
-      font-family: 'Antic Didone', serif;
-      font-size: 1.15rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-      font-weight: 400;
-      line-height: 1.4;
-    }
-    p.subtitle {
-      margin-top: 0;
-      color: var(--muted);
+
+    .privacy-line {
+      margin-top: 10px;
       font-size: 0.9rem;
-      line-height: 1.6;
-      font-weight: 400;
+      color: var(--text-muted);
     }
+
+    .step-viewport {
+      position: relative;
+      margin-top: 2px;
+      min-height: 0;
+      transition: min-height var(--step-duration) var(--step-ease);
+    }
+
+    .step {
+      display: none;
+      opacity: 0;
+      transform: translateY(var(--step-offset));
+      will-change: opacity, transform;
+    }
+
+    .step.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step.transition-in {
+      display: block;
+      animation: step-in var(--step-duration) var(--step-ease) both;
+    }
+
+    .step.transition-out {
+      display: block;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      pointer-events: none;
+      animation: step-out var(--step-duration) var(--step-ease) both;
+    }
+
+    @keyframes step-in {
+      from {
+        opacity: 0;
+        transform: translateY(var(--step-offset));
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes step-out {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--step-offset)));
+      }
+    }
+
+    .rating-stage {
+      margin-top: 24px;
+      text-align: center;
+    }
+
     .stars {
       display: flex;
-      gap: 12px;
       justify-content: center;
-      margin: 1.5rem 0;
+      gap: 12px;
+      margin: 0;
     }
-    .star {
-      font-size: 2.5rem;
+
+    .rating-star {
+      border: none;
+      background: transparent;
+      color: color-mix(in srgb, var(--accent) 50%, #ffffff 16%);
+      font-size: clamp(3rem, 5.4vw, 4.2rem);
+      line-height: 1;
       cursor: pointer;
-      transition: all 0.2s ease;
-      color: rgba(230,192,123,0.3);
-      user-select: none;
+      padding: 6px;
+      min-width: 56px;
+      min-height: 56px;
+      transition: transform 160ms var(--step-ease), color 160ms var(--step-ease);
     }
-    .star:hover,
-    .star.active {
-      color: var(--gold);
-      transform: scale(1.15);
+
+    .rating-star:hover,
+    .rating-star.active,
+    .rating-star.selected {
+      color: color-mix(in srgb, var(--accent) 88%, #ffffff 12%);
     }
-    .star:active {
-      transform: scale(0.95);
+
+    .rating-star:active {
+      transform: scale(1.02);
     }
-    .prompt {
-      margin-top: 0.8rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 20px;
-      font-weight: 500;
+
+    .rating-star:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--accent) 55%, #fff 45%);
+      outline-offset: 4px;
+      border-radius: 8px;
     }
-    small {
-      display: block;
-      margin-top: 1.1rem;
-      font-size: 0.75rem;
-      color: rgba(245, 241, 234, 0.45);
-      font-weight: 400;
+
+    .rating-label {
+      margin-top: 13px;
+      min-height: 26px;
+      font-size: 1.03rem;
+      color: var(--text-strong);
+      font-weight: 650;
     }
-    small a {
-      color: var(--gold);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(230,192,123,0.35);
-      padding-bottom: 1px;
+
+    .micro {
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
     }
-    @media (max-width: 460px) {
-      .card {
-        padding: 24px 18px 20px;
+
+    .flow-card {
+      margin-top: 0;
+      border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+      border-radius: 15px;
+      padding: 22px;
+      background: color-mix(in srgb, var(--panel) 86%, var(--panel-soft) 14%);
+    }
+
+    .private-segment {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .private-segment-text {
+      --segment-delay: 0ms;
+    }
+
+    .private-segment-cta {
+      --segment-delay: 64ms;
+    }
+
+    #stepPrivate.staggering .private-segment {
+      opacity: 0;
+      transform: translateY(var(--step-offset));
+    }
+
+    #stepPrivate.staggering .private-segment.animate {
+      animation: step-in var(--step-duration) var(--step-ease) both;
+      animation-delay: var(--segment-delay, 0ms);
+    }
+
+    .flow-card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+
+    .flow-card p {
+      margin: 8px 0 0;
+      color: var(--text-body);
+      font-size: 0.92rem;
+      line-height: 1.42;
+    }
+
+    .private-form {
+      margin-top: 16px;
+      gap: 16px;
+    }
+
+    .private-tone h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .private-tone p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .private-textarea {
+      min-height: 140px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border-color: var(--line-soft);
+      background: color-mix(in srgb, var(--panel-soft) 65%, var(--panel) 35%);
+      resize: none;
+      overflow: hidden;
+    }
+
+    #sendPrivateBtn {
+      margin-top: 16px;
+      width: 100%;
+      min-height: 48px;
+      border-radius: 12px;
+    }
+
+    .button.loading {
+      position: relative;
+      color: transparent !important;
+      pointer-events: none;
+    }
+
+    .button.loading::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 15px;
+      height: 15px;
+      margin: -7.5px 0 0 -7.5px;
+      border: 2px solid color-mix(in srgb, var(--accent-ink) 55%, transparent);
+      border-top-color: var(--accent-ink);
+      border-radius: 50%;
+      animation: spin 820ms linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
       }
-      h1 {
-        font-size: 1.05rem;
-        letter-spacing: 0.04em;
+    }
+
+    @keyframes step-fade-in {
+      from {
+        opacity: 0;
       }
-      p.subtitle {
-        font-size: 0.85rem;
+
+      to {
+        opacity: 1;
       }
-      .logo {
-        width: 140px;
+    }
+
+    @keyframes step-fade-out {
+      from {
+        opacity: 1;
       }
-      .star {
-        font-size: 2.2rem;
+
+      to {
+        opacity: 0;
       }
+    }
+
+    .done-panel {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      background: var(--panel-soft);
+      text-align: center;
+    }
+
+    .done-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent-ink);
+      background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 80%, #ffffff 20%) 0%, var(--accent) 100%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .done-panel h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text-strong);
+    }
+
+    .done-panel p {
+      margin: 8px 0 0;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    .done-micro {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .demo-preview {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      overflow: hidden;
+    }
+
+    .demo-preview summary {
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--text-body);
+      list-style: none;
+    }
+
+    .demo-preview summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .demo-preview pre {
+      margin: 0;
+      padding: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: var(--text-body);
+      background: var(--panel-soft);
+    }
+
+    @media (max-width: 760px) {
+      .review-card {
+        padding: 20px 14px;
+        border-radius: 18px;
+      }
+
+      .title {
+        font-size: clamp(1.68rem, 9.4vw, 2.2rem);
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin-top: 10px;
+        font-size: 1rem;
+      }
+
+      .rating-star {
+        font-size: clamp(2.45rem, 13vw, 3.12rem);
+        min-width: 50px;
+        min-height: 50px;
+        padding: 4px;
+      }
+
       .stars {
-        gap: 10px;
+        gap: 6px;
+      }
+
+      .rating-label {
+        font-size: 1rem;
+      }
+
+      .flow-card,
+      .done-panel {
+        padding: 18px 14px;
+      }
+
+      .private-textarea {
+        min-height: 132px;
+      }
+
+      .button {
+        min-height: 44px;
+      }
+
+      .private-form {
+        gap: 16px;
       }
     }
-    @media (max-width: 380px) {
-      h1 {
-        font-size: 0.95rem;
+
+    @media (max-width: 420px) {
+      .review-card {
+        padding: 18px 12px;
       }
-      p.subtitle {
-        font-size: 0.8rem;
+
+      .title {
+        font-size: clamp(1.54rem, 10vw, 1.98rem);
       }
-      .star {
-        font-size: 2rem;
+
+      .rating-star {
+        font-size: clamp(2.2rem, 13vw, 2.85rem);
+        min-width: 46px;
+        min-height: 46px;
       }
-      .stars {
-        gap: 8px;
+
+      .flow-card {
+        padding: 16px 12px;
       }
     }
-    /* Touch optimization for mobile */
-    @media (hover: none) and (pointer: coarse) {
-      .star {
-        font-size: 2.5rem;
-        padding: 8px;
-        margin: -8px;
+
+    @media (prefers-reduced-motion: reduce) {
+      .review-card {
+        --step-duration: 180ms;
+        --step-offset: 0px;
+        --press-scale: 1;
+      }
+
+      .rating-star {
+        transition: color 120ms ease;
+      }
+
+      .rating-star:hover,
+      .rating-star.active,
+      .rating-star.selected,
+      .rating-star:active {
+        transform: none;
+      }
+
+      .step.transition-in {
+        animation-name: step-fade-in;
+      }
+
+      .step.transition-out {
+        animation-name: step-fade-out;
       }
     }
   </style>
 </head>
+
 <body>
-  <div class="card">
-    <img
-      src="https://i.postimg.cc/9fNDSz30/ac9a437c-35df-4b6e-9baa-8d08558366de.jpg"
-      alt="La Estancia"
-      class="logo"
-    />
-    <h1 id="msg">Gracias por tu visita — nuestro equipo te invita a compartir tu experiencia.</h1>
-    <p class="subtitle">¿Cómo calificarías tu experiencia con nosotros?</p>
+  <div class="app-shell center-wrap">
+    <div class="review-shell">
+      <section class="card review-card" id="reviewCard">
+        <p class="venue-line" id="venueLine">Harbor Blue Bistro</p>
 
-    <div class="stars">
-      <span class="star" data-rating="1">★</span>
-      <span class="star" data-rating="2">★</span>
-      <span class="star" data-rating="3">★</span>
-      <span class="star" data-rating="4">★</span>
-      <span class="star" data-rating="5">★</span>
+        <div id="introBlock">
+          <h1 class="title" id="screenTitle">How was everything tonight?</h1>
+          <p class="subtitle" id="screenSubtitle">Tap a star to rate your visit.</p>
+          <p class="privacy-line" id="screenPrivacy">We read every note. If something could've been better, you can tell
+            us privately.</p>
+        </div>
+
+        <div class="step-viewport" id="stepViewport">
+          <div id="stepRate" class="step active">
+            <div class="rating-stage">
+              <div class="stars" id="starContainer" role="radiogroup" aria-label="Rate your visit">
+                <button type="button" class="rating-star" data-rating="1" aria-label="1 star" role="radio"
+                  aria-checked="false">★</button>
+                <button type="button" class="rating-star" data-rating="2" aria-label="2 stars" role="radio"
+                  aria-checked="false">★</button>
+                <button type="button" class="rating-star" data-rating="3" aria-label="3 stars" role="radio"
+                  aria-checked="false">★</button>
+                <button type="button" class="rating-star" data-rating="4" aria-label="4 stars" role="radio"
+                  aria-checked="false">★</button>
+                <button type="button" class="rating-star" data-rating="5" aria-label="5 stars" role="radio"
+                  aria-checked="false">★</button>
+              </div>
+
+              <p class="rating-label" id="ratingLabel">Tap a star to rate your visit</p>
+              <p class="micro">This takes less than 10 seconds.</p>
+            </div>
+          </div>
+
+          <div id="stepPrivate" class="step">
+            <div class="flow-card private-tone">
+              <h2 id="privateTitle">Thank you — we're sorry it wasn't perfect.</h2>
+              <p id="privateBody">Please tell us what happened.</p>
+
+              <form id="privateForm" class="form-grid private-form">
+                <div class="private-segment private-segment-text">
+                  <textarea id="feedbackText" class="private-textarea"
+                    placeholder="Share any details you'd like us to know..."></textarea>
+                </div>
+
+                <button class="button primary private-segment private-segment-cta" type="submit" id="sendPrivateBtn">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <div id="stepDone" class="step">
+            <div class="done-panel">
+              <div class="done-icon" aria-hidden="true">✓</div>
+              <h2>Thank you.</h2>
+              <p>Your feedback has been sent privately to our manager.</p>
+              <p class="done-micro">You can close this page anytime.</p>
+
+              <details class="demo-preview" id="demoPreview">
+                <summary>Demo: Notification sent ▾</summary>
+                <pre id="notificationPreview"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
-
-    <p class="prompt">Toca las estrellas para calificar</p>
-
-    <small>
-      Tu opinión es importante para nosotros
-    </small>
   </div>
 
+  <script src="demo-mode.js"></script>
   <script>
-    // ========================================
-    // GOOGLE SHEETS TRACKING CONFIGURATION
-    // ========================================
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwyr195W62NX2PXpFgw_X2Zoizd4PONAKYeKxlTMBT_LylAhGrKEf2PZoqyc8n0gMAoWg/exec";
-
-    // Settings (loaded from Google Sheet, with defaults)
-    let SETTINGS = {
-      googleThreshold: 5,  // Minimum rating to send to Google (4 or 5)
-      reviewUrl: "https://g.page/r/Caz8tUjHvtOBEBM/review"
-    };
-
-    // Staff codes → names (loaded dynamically, with fallback)
-    let STAFF = {
-      "EDUARDO001": "Eduardo",
-      "PEDROLOPEZ002": "Pedro López",
-      "PEDROOROCIO003": "Pedro Orocio",
-      "EMILIANO004": "Emiliano",
-      "DAVID005": "David",
-      "LEOGASCA006": "Leo Gasca",
-      "LEOREYNOSO007": "Leo Reynoso",
-      "ULISES008": "Ulises",
-      "GERARDO009": "Gerardo",
-      "CARLOS010": "Carlos",
-      "JULIO011": "Julio",
-      "FERNANDO012": "Fernando"
-    };
-
-    // Read ?card= from URL
     const params = new URLSearchParams(window.location.search);
-    const cardCode = params.get('card');
-    let staffName = cardCode && STAFF[cardCode.toUpperCase()] ? STAFF[cardCode.toUpperCase()] : null;
+    const cardCode = (params.get('card') || '').trim().toUpperCase();
+    const previewMode = (params.get('preview') || '').trim().toLowerCase();
+    const staffDirectory = RateTapDemo.getStaffDirectory();
+    const staffName = staffDirectory[cardCode] || null;
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Update personalized message
-    const msgEl = document.getElementById('msg');
-    if (staffName) {
-      msgEl.textContent = `Gracias por tu visita — ${staffName} te invita a compartir tu experiencia.`;
+    const ratingMap = {
+      1: 'Poor',
+      2: 'Fair',
+      3: 'Okay',
+      4: 'Good',
+      5: 'Excellent'
+    };
+
+    const PRIVATE_VARIANT = 'minimal';
+    const COPY_WHITELIST = Object.freeze({
+      minimal: Object.freeze({
+        privateTitle: "Thank you — we're sorry it wasn't perfect.",
+        privateBody: 'Please tell us what happened.',
+        feedbackPlaceholder: "Share any details you'd like us to know...",
+        sendButton: 'Send'
+      })
+    });
+    const privateCopy = COPY_WHITELIST[PRIVATE_VARIANT];
+    if (!privateCopy) {
+      throw new Error(`Unsupported private flow variant: ${PRIVATE_VARIANT}`);
     }
 
-    // Load staff and settings dynamically from Google Sheet (non-blocking)
-    fetch(WEBHOOK_URL + '?action=getStaff')
-      .then(response => response.json())
-      .then(data => {
-        if (data && !data.error) {
-          STAFF = data;
-          if (cardCode && STAFF[cardCode.toUpperCase()]) {
-            staffName = STAFF[cardCode.toUpperCase()];
-            msgEl.textContent = `Gracias por tu visita — ${staffName} te invita a compartir tu experiencia.`;
-          }
-        }
-      })
-      .catch(err => console.log('Using fallback staff list'));
+    const ui = {
+      reviewCard: document.getElementById('reviewCard'),
+      venueLine: document.getElementById('venueLine'),
+      introBlock: document.getElementById('introBlock'),
+      screenPrivacy: document.getElementById('screenPrivacy'),
+      privateTitle: document.getElementById('privateTitle'),
+      privateBody: document.getElementById('privateBody'),
+      ratingLabel: document.getElementById('ratingLabel'),
+      stepViewport: document.getElementById('stepViewport'),
+      stepRate: document.getElementById('stepRate'),
+      stepPrivate: document.getElementById('stepPrivate'),
+      stepDone: document.getElementById('stepDone'),
+      starContainer: document.getElementById('starContainer'),
+      privateForm: document.getElementById('privateForm'),
+      feedbackText: document.getElementById('feedbackText'),
+      sendPrivateBtn: document.getElementById('sendPrivateBtn'),
+      notificationPreview: document.getElementById('notificationPreview')
+    };
 
-    // Load settings (threshold, review URL)
-    fetch(WEBHOOK_URL + '?action=getSettings')
-      .then(response => response.json())
-      .then(data => {
-        if (data && !data.error) {
-          SETTINGS = { ...SETTINGS, ...data };
-          console.log('Settings loaded:', SETTINGS);
-        }
-      })
-      .catch(err => console.log('Using default settings'));
+    const steps = {
+      rate: ui.stepRate,
+      private: ui.stepPrivate,
+      done: ui.stepDone
+    };
 
-    // Send tracking data to Google Sheets
-    // CORS-compatible: Uses text/plain content type to avoid preflight requests
-    function trackCardScan(rating) {
-      if (WEBHOOK_URL && WEBHOOK_URL !== "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE") {
-        // Use current staffName from STAFF object (may have been updated dynamically)
-        const currentStaffName = cardCode && STAFF[cardCode.toUpperCase()] ? STAFF[cardCode.toUpperCase()] : 'Unknown';
-        const data = {
-          cardCode: cardCode ? cardCode.toUpperCase() : null,
-          staffName: currentStaffName,
-          rating: rating,
-          timestamp: new Date().toISOString()
-        };
+    let selectedRating = null;
+    let hoveredRating = null;
+    let currentStep = 'rate';
+    let transitionToken = 0;
+    let privateStaggerTimer = null;
+    let ratingLocked = false;
 
-        // Using text/plain prevents CORS preflight (OPTIONS) requests
-        // redirect: "follow" is required for Google Apps Script
-        fetch(WEBHOOK_URL, {
-          redirect: "follow",
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8',
-          },
-          body: JSON.stringify(data)
-        })
-        .then(response => response.text())
-        .then(responseText => {
-          console.log('Tracking successful:', responseText);
-        })
-        .catch(err => {
-          console.error('Tracking error:', err);
-          // Fail silently - user experience continues even if tracking fails
-        });
+    const motion = {
+      isReduced: () => reducedMotionQuery.matches,
+      tapPause: () => (reducedMotionQuery.matches ? 85 : 120),
+      postTapRedirect: () => (reducedMotionQuery.matches ? 100 : 180),
+      submitHold: () => (reducedMotionQuery.matches ? 340 : 460),
+      privateFocusDelay: () => (reducedMotionQuery.matches ? 0 : 90)
+    };
+
+    function wait(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function getStepDuration() {
+      const raw = getComputedStyle(ui.reviewCard).getPropertyValue('--step-duration').trim();
+      if (raw.endsWith('ms')) return Number.parseFloat(raw);
+      if (raw.endsWith('s')) return Number.parseFloat(raw) * 1000;
+      return reducedMotionQuery.matches ? 180 : 240;
+    }
+
+    function setBrand() {
+      const business = RateTapDemo.getBusiness();
+      ui.venueLine.textContent = business.name || 'Harbor Blue Bistro';
+      if (staffName) {
+        ui.screenPrivacy.textContent = `We read every note. If something could've been better, you can tell us privately.`;
       }
     }
 
-    // Star rating functionality
-    const stars = document.querySelectorAll('.star');
-    const promptEl = document.querySelector('.prompt');
+    function applyPrivateCopy() {
+      ui.privateTitle.textContent = privateCopy.privateTitle;
+      ui.privateBody.textContent = privateCopy.privateBody;
+      ui.feedbackText.placeholder = privateCopy.feedbackPlaceholder;
+      ui.sendPrivateBtn.textContent = privateCopy.sendButton;
+    }
 
-    stars.forEach((star, index) => {
-      // Hover effect
-      star.addEventListener('mouseenter', () => {
-        stars.forEach((s, i) => {
-          if (i <= index) {
-            s.classList.add('active');
-          } else {
-            s.classList.remove('active');
-          }
+    function setStars(displayRating) {
+      const stars = document.querySelectorAll('.rating-star');
+      const selectedIndex = selectedRating ? selectedRating - 1 : -1;
+      stars.forEach((star, idx) => {
+        const isFilled = idx < displayRating;
+        const isSelected = selectedRating !== null && idx < selectedRating;
+        star.classList.toggle('active', isFilled);
+        star.classList.toggle('selected', isSelected);
+        star.setAttribute('aria-checked', idx === selectedIndex ? 'true' : 'false');
+      });
+    }
+
+    function renderRatingState() {
+      const current = hoveredRating || selectedRating;
+      setStars(current || 0);
+      ui.ratingLabel.textContent = current ? ratingMap[current] : 'Tap a star to rate your visit';
+    }
+
+    function runPrivateStagger() {
+      if (motion.isReduced()) return;
+      const segments = ui.stepPrivate.querySelectorAll('.private-segment');
+      if (!segments.length) return;
+
+      window.clearTimeout(privateStaggerTimer);
+      ui.stepPrivate.classList.add('staggering');
+      segments.forEach((segment) => {
+        segment.classList.remove('animate');
+        void segment.offsetWidth;
+        segment.classList.add('animate');
+      });
+
+      privateStaggerTimer = window.setTimeout(() => {
+        ui.stepPrivate.classList.remove('staggering');
+        segments.forEach((segment) => segment.classList.remove('animate'));
+      }, getStepDuration() + 140);
+    }
+
+    async function showStep(stepName, { immediate = false } = {}) {
+      const targetStep = steps[stepName] || steps.rate;
+      const fromStep = steps[currentStep];
+      ui.introBlock.classList.toggle('hidden', stepName !== 'rate');
+
+      if (immediate || !fromStep) {
+        Object.values(steps).forEach((step) => {
+          step.classList.remove('transition-in', 'transition-out', 'active');
         });
+        targetStep.classList.add('active');
+        currentStep = stepName;
+        ui.stepViewport.style.minHeight = '';
+        return;
+      }
+
+      if (targetStep === fromStep) return;
+
+      const duration = getStepDuration();
+      const token = ++transitionToken;
+
+      targetStep.classList.add('active');
+      const maxHeight = Math.max(fromStep.offsetHeight, targetStep.offsetHeight);
+      targetStep.classList.remove('active');
+      ui.stepViewport.style.minHeight = `${maxHeight}px`;
+
+      fromStep.classList.add('transition-out');
+      targetStep.classList.add('transition-in');
+
+      await wait(duration + 18);
+      if (token !== transitionToken) return;
+
+      fromStep.classList.remove('active', 'transition-out');
+      targetStep.classList.remove('transition-in');
+      targetStep.classList.add('active');
+      currentStep = stepName;
+      ui.stepViewport.style.minHeight = '';
+
+      if (stepName === 'private') runPrivateStagger();
+    }
+
+    function redirectFiveStar() {
+      window.location.assign('https://maps.google.com/');
+    }
+
+    async function handleRatingSelection(rating) {
+      if (ratingLocked) return;
+      ratingLocked = true;
+      selectedRating = rating;
+      hoveredRating = null;
+      renderRatingState();
+
+      const result = RateTapDemo.submitRating({
+        rating,
+        cardCode,
+        channel: 'NFC Tap Card'
       });
 
-      // Click handler
+      if (!result.success) {
+        ui.ratingLabel.textContent = 'Could not save rating. Please try again.';
+        ratingLocked = false;
+        return;
+      }
+
+      await wait(motion.tapPause());
+
+      if (rating >= 5) {
+        await wait(motion.postTapRedirect());
+        redirectFiveStar();
+        return;
+      }
+
+      ui.reviewCard.classList.add('private-mode');
+      await showStep('private');
+      await wait(motion.privateFocusDelay());
+      ui.feedbackText.focus({ preventScroll: true });
+      ratingLocked = false;
+    }
+
+    const stars = document.querySelectorAll('.rating-star');
+    stars.forEach((star, index) => {
+      const rating = index + 1;
+      star.addEventListener('mouseenter', () => {
+        hoveredRating = rating;
+        renderRatingState();
+      });
+
       star.addEventListener('click', () => {
-        const rating = parseInt(star.dataset.rating);
-
-        // Track the rating
-        trackCardScan(rating);
-
-        // Show feedback
-        promptEl.textContent = '¡Gracias por tu calificación!';
-
-        // Check if rating meets threshold for Google Reviews
-        const threshold = parseInt(SETTINGS.googleThreshold) || 5;
-
-        if (rating >= threshold) {
-          // Meets threshold - redirect to Google Reviews
-          setTimeout(() => {
-            window.location.href = SETTINGS.reviewUrl || "https://g.page/r/Caz8tUjHvtOBEBM/review";
-          }, 800);
-        } else {
-          // Below threshold - redirect to feedback form
-          promptEl.textContent = 'Queremos mejorar, por favor cuéntanos más...';
-          setTimeout(() => {
-            const currentStaffName = cardCode && STAFF[cardCode.toUpperCase()] ? STAFF[cardCode.toUpperCase()] : 'Unknown';
-            const feedbackUrl = `feedback.html?rating=${rating}&card=${cardCode || ''}&staff=${encodeURIComponent(currentStaffName)}`;
-            window.location.href = feedbackUrl;
-          }, 1000);
-        }
+        handleRatingSelection(rating);
       });
     });
 
-    // Reset stars when mouse leaves
-    document.querySelector('.stars').addEventListener('mouseleave', () => {
-      stars.forEach(s => s.classList.remove('active'));
+    ui.starContainer.addEventListener('mouseleave', () => {
+      hoveredRating = null;
+      renderRatingState();
     });
+
+    ui.feedbackText.addEventListener('input', () => {
+      ui.feedbackText.style.height = 'auto';
+      ui.feedbackText.style.height = `${Math.max(140, ui.feedbackText.scrollHeight)}px`;
+    });
+
+    ui.privateForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      ui.sendPrivateBtn.disabled = true;
+      ui.sendPrivateBtn.classList.add('loading');
+
+      const payload = {
+        rating: selectedRating || 4,
+        cardCode,
+        staffName: staffName || '',
+        issueCategory: '',
+        feedback: ui.feedbackText.value.trim(),
+        needsReply: false,
+        contactMethod: '',
+        contactValue: ''
+      };
+
+      await wait(motion.submitHold());
+
+      const result = RateTapDemo.submitFeedback(payload);
+      if (!result.success) {
+        ui.sendPrivateBtn.disabled = false;
+        ui.sendPrivateBtn.classList.remove('loading');
+        alert(result.message || 'Could not send feedback.');
+        return;
+      }
+
+      const preview = result.preview || {
+        channelLabel: 'Slack (preview)',
+        title: `New Guest Feedback — ${ui.venueLine.textContent}`,
+        rating: payload.rating,
+        issue: payload.issueCategory || 'General',
+        message: payload.feedback || 'No written message provided.',
+        replyRequested: 'No'
+      };
+
+      ui.notificationPreview.textContent = [
+        preview.channelLabel,
+        preview.title,
+        `Rating: ${preview.rating}/5`,
+        `Issue: ${preview.issue}`,
+        `Message: "${preview.message}"`,
+        `Reply requested: ${preview.replyRequested}`
+      ].join('\n');
+
+      await showStep('done');
+    });
+
+    setBrand();
+    applyPrivateCopy();
+    if (previewMode === 'private') {
+      selectedRating = 4;
+      ui.reviewCard.classList.add('private-mode');
+      showStep('private', { immediate: true });
+    } else if (previewMode === 'done') {
+      showStep('done', { immediate: true });
+    }
+    renderRatingState();
   </script>
 </body>
+
 </html>

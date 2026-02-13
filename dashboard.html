@@ -1,796 +1,363 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes" />
-  <title>La Estancia · Dashboard</title>
+  <title>RateTap Demo Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0a0908;
-      --bg-gradient: radial-gradient(ellipse at top, #1a1816 0%, #0e0d0c 50%, #050505 100%);
-      --card: rgba(12, 11, 10, 0.7);
-      --border: rgba(212, 175, 106, 0.2);
-      --gold: #d4af6a;
-      --gold-light: #e8d5a3;
-      --gold-dim: rgba(212, 175, 106, 0.5);
-      --text: #f5f1ea;
-      --text-dim: rgba(245, 241, 234, 0.6);
-      --green: #6b9b6e;
-      --red: #c76b6b;
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html {
-      background: var(--bg);
-      overflow-x: hidden;
-    }
-    body {
-      min-height: 100vh;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      padding: 24px;
-      -webkit-font-smoothing: antialiased;
-      overflow-y: auto;
-      overflow-x: hidden;
-      -webkit-overflow-scrolling: touch;
-      font-weight: 300;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .logo {
-      width: 90px;
-      height: auto;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
-      opacity: 0.95;
-    }
-    h1 {
-      font-family: 'Antic Didone', serif;
-      font-size: 1.6rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .subtitle {
-      color: var(--text-dim);
-      font-size: 0.8rem;
-      font-weight: 300;
-      letter-spacing: 0.05em;
-    }
-
-    /* Staff of the Week Hero */
-    .hero-card {
-      background: linear-gradient(145deg, rgba(212,175,106,0.08), rgba(10,9,8,0.95));
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 32px 24px;
-      margin-bottom: 32px;
-      text-align: center;
-      position: relative;
-    }
-    .hero-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 1px;
-      background: var(--gold);
-    }
-    .hero-label {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
-      color: var(--gold);
-      margin-bottom: 12px;
-      font-weight: 500;
-    }
-    .hero-name {
-      font-family: 'Antic Didone', serif;
-      font-size: 1.8rem;
-      color: var(--text);
-      margin-bottom: 8px;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-    }
-    .hero-stats {
-      font-size: 0.8rem;
-      color: var(--text-dim);
-      font-weight: 300;
-    }
-
-    /* Protection Score */
-    .protection-score {
-      background: linear-gradient(145deg, rgba(107,155,110,0.08), rgba(10,9,8,0.95));
-      border: 1px solid rgba(107,155,110,0.3);
-      border-radius: 3px;
-      padding: 24px;
-      margin-bottom: 32px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .protection-icon {
-      width: 48px;
-      height: 48px;
-      border: 1px solid var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .protection-icon svg {
-      width: 24px;
-      height: 24px;
-      stroke: var(--green);
-      fill: none;
-      stroke-width: 1.5;
-    }
-    .protection-content {
-      flex: 1;
-    }
-    .protection-title {
-      font-size: 0.65rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--green);
-      margin-bottom: 4px;
-      font-weight: 500;
-    }
-    .protection-value {
-      font-size: 1.6rem;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: 0.02em;
-    }
-    .protection-desc {
-      font-size: 0.75rem;
-      color: var(--text-dim);
-      margin-top: 4px;
-      font-weight: 300;
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .stat-card {
-      background: rgba(15,14,13,0.6);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 20px 16px;
-      text-align: center;
-    }
-    .stat-card.highlight-green {
-      border-color: rgba(107,155,110,0.4);
-    }
-    .stat-card.highlight-red {
-      border-color: rgba(199,107,107,0.4);
-    }
-    .stat-value {
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--gold);
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-    .stat-value.green { color: var(--green); }
-    .stat-value.red { color: var(--red); }
-    .stat-label {
-      font-size: 0.65rem;
-      color: var(--text-dim);
-      margin-top: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 400;
-    }
-
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    @media (max-width: 900px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .card {
-      background: rgba(15,14,13,0.6);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 24px;
-    }
-    .card-title {
-      font-family: 'Antic Didone', serif;
-      font-size: 0.9rem;
-      color: var(--gold);
-      margin-bottom: 20px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-weight: 400;
-    }
-    .leaderboard-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    .leaderboard-table th {
-      text-align: left;
-      font-size: 0.6rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 10px 8px;
-      border-bottom: 1px solid var(--border);
-      font-weight: 500;
-    }
-    .leaderboard-table td {
-      padding: 14px 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
-      font-size: 0.85rem;
-      font-weight: 300;
-    }
-    .leaderboard-table tr:last-child td {
-      border-bottom: none;
-    }
-    .leaderboard-table tbody tr:hover {
-      background: rgba(212,175,106,0.03);
-    }
-    .rank {
-      font-weight: 500;
-      font-size: 0.9rem;
-      width: 36px;
-      color: var(--text-dim);
-    }
-    .rank-1 { color: var(--gold); }
-    .rank-2 { color: #a8a8a8; }
-    .rank-3 { color: #b08d57; }
-    .staff-name {
-      font-weight: 400;
-    }
-    .week-count {
-      font-weight: 600;
-      color: var(--gold);
-      text-align: center;
-    }
-    .avg-rating {
-      text-align: center;
-      color: var(--text-dim);
-    }
-
-    .feedback-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .feedback-item {
-      background: rgba(0,0,0,0.2);
-      border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 3px;
-      padding: 16px;
-    }
-    .feedback-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .feedback-rating {
-      color: var(--gold);
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-    }
-    .feedback-staff {
-      font-size: 0.7rem;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .feedback-text {
-      font-size: 0.85rem;
-      line-height: 1.6;
-      color: var(--text);
-      font-weight: 300;
-      font-style: italic;
-    }
-    .feedback-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      font-size: 0.7rem;
-      color: var(--text-dim);
-    }
-    .status-badge {
-      padding: 4px 10px;
-      border-radius: 2px;
-      font-size: 0.6rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .status-new {
-      background: rgba(199, 107, 107, 0.15);
-      color: var(--red);
-    }
-    .status-contacted {
-      background: rgba(212, 175, 106, 0.15);
-      color: var(--gold);
-    }
-    .status-resolved {
-      background: rgba(107, 155, 110, 0.15);
-      color: var(--green);
-    }
-
-    .loading {
-      text-align: center;
-      padding: 48px;
-      color: var(--text-dim);
-    }
-    .spinner {
-      width: 32px;
-      height: 32px;
-      border: 1px solid var(--border);
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto 16px;
-    }
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 20px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-dim);
-      padding: 10px 20px;
-      border-radius: 2px;
-      font-size: 0.7rem;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      font-family: inherit;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      font-weight: 400;
-      text-decoration: none;
-    }
-    .btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .btn-primary {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: var(--bg);
-      font-weight: 500;
-    }
-    .btn-primary:hover {
-      background: var(--gold-light);
-      border-color: var(--gold-light);
-      color: var(--bg);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px;
-      color: var(--text-dim);
-      font-size: 0.85rem;
-      font-weight: 300;
-    }
-    .week-info {
-      font-size: 0.7rem;
-      color: var(--text-dim);
-      margin-bottom: 16px;
-      font-weight: 300;
-      letter-spacing: 0.02em;
-    }
-
-    /* Tablet */
-    @media (max-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .header-actions { gap: 8px; }
-      .btn { padding: 10px 16px; }
-    }
-
-    /* Mobile */
-    @media (max-width: 600px) {
-      body { padding: 16px 14px; }
-      h1 { font-size: 1.2rem; letter-spacing: 0.1em; }
-      .subtitle { font-size: 0.7rem; }
-      .logo { width: 70px; margin-bottom: 16px; }
-      .stat-value { font-size: 1.4rem; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .stat-card { padding: 16px 10px; }
-      .stat-label { font-size: 0.55rem; }
-      .card { padding: 18px 14px; }
-      .card-title { font-size: 0.8rem; margin-bottom: 16px; }
-      .leaderboard-table td { padding: 10px 6px; font-size: 0.8rem; }
-      .leaderboard-table th { font-size: 0.55rem; padding: 8px 6px; }
-      .rank { font-size: 0.85rem; width: 28px; }
-      .hero-card { padding: 24px 16px; margin-bottom: 24px; }
-      .hero-label { font-size: 0.6rem; }
-      .hero-name { font-size: 1.4rem; }
-      .hero-stats { font-size: 0.75rem; }
-      .protection-score {
-        flex-direction: column;
-        text-align: center;
-        gap: 16px;
-        padding: 20px;
-        margin-bottom: 24px;
-      }
-      .protection-value { font-size: 1.4rem; }
-      .protection-desc { font-size: 0.7rem; }
-      .header-actions { margin-top: 16px; }
-      .btn { padding: 10px 14px; font-size: 0.65rem; }
-      .feedback-item { padding: 14px; }
-      .feedback-text { font-size: 0.8rem; }
-      .main-grid { gap: 16px; }
-    }
-
-    /* Small mobile */
-    @media (max-width: 380px) {
-      body { padding: 12px 10px; }
-      h1 { font-size: 1.05rem; }
-      .stat-value { font-size: 1.2rem; }
-      .stat-card { padding: 14px 8px; }
-      .stat-label { font-size: 0.5rem; }
-      .card { padding: 14px 12px; }
-      .hero-name { font-size: 1.2rem; }
-      .protection-value { font-size: 1.2rem; }
-      .header-actions { flex-direction: column; }
-      .btn { width: 100%; text-align: center; }
-    }
-
-    /* Touch-friendly */
-    @media (hover: none) and (pointer: coarse) {
-      .btn {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-
-    /* TV/Display Mode */
-    body.tv-mode {
-      padding: 48px 60px;
-    }
-    body.tv-mode header {
-      margin-bottom: 40px;
-    }
-    body.tv-mode .logo {
-      width: 120px;
-    }
-    body.tv-mode h1 {
-      font-size: 2.2rem;
-    }
-    body.tv-mode .hero-card {
-      padding: 48px 32px;
-      margin-bottom: 48px;
-    }
-    body.tv-mode .hero-name {
-      font-size: 3rem;
-    }
-    body.tv-mode .hero-stats {
-      font-size: 1.2rem;
-    }
-    body.tv-mode .hero-label {
-      font-size: 0.9rem;
-    }
-    body.tv-mode .card {
-      padding: 32px;
-    }
-    body.tv-mode .card-title {
-      font-size: 1.4rem;
-      margin-bottom: 24px;
-    }
-    body.tv-mode .leaderboard-table td {
-      padding: 18px 12px;
-      font-size: 1.1rem;
-    }
-    body.tv-mode .leaderboard-table th {
-      font-size: 0.75rem;
-      padding: 14px 12px;
-    }
-    body.tv-mode .rank {
-      font-size: 1.3rem;
-    }
-    body.tv-mode .week-count {
-      font-size: 1.4rem;
-    }
-    body.tv-mode .week-info {
-      font-size: 0.9rem;
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght;600;700;800&family=DM+Sans:wght;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo-ui.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <img
-        src="https://i.postimg.cc/9fNDSz30/ac9a437c-35df-4b6e-9baa-8d08558366de.jpg"
-        alt="La Estancia"
-        class="logo"
-      />
-      <h1>Panel de Rendimiento</h1>
-      <p class="subtitle">Analíticas del equipo en tiempo real</p>
-      <div class="header-actions">
-        <button class="btn" onclick="loadDashboard()">Actualizar</button>
-        <a href="admin.html" class="btn btn-primary">Gestionar Personal</a>
-        <button class="btn" onclick="toggleTVMode()">Modo TV</button>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge" id="brandBadge">HB</div>
+        <div>
+          <h1 id="brandTitle">Harbor Blue Bistro</h1>
+          <p id="brandSubtitle">Restaurant Experience Intelligence</p>
+        </div>
+      </div>
+      <div class="controls mobile-stack">
+        <span class="pill">Demo Data Mode</span>
+        <button class="button" id="themeToggle">Switch Theme</button>
+        <button class="button" id="refreshBtn">Refresh</button>
+        <a href="admin.html" class="button primary">Manage Team</a>
       </div>
     </header>
 
-    <!-- Staff of the Week -->
-    <div class="hero-card" id="heroCard" style="display:none;">
-      <div class="hero-label">Líder de la Semana</div>
-      <div class="hero-name" id="heroName">-</div>
-      <div class="hero-stats" id="heroStats">-</div>
-    </div>
+    <section class="hero" id="leaderHero">
+      <div class="tag">Top Performer This Week</div>
+      <div class="name" id="heroName">Loading...</div>
+      <p class="meta" id="heroMeta">Calculating current weekly results.</p>
+    </section>
 
-    <!-- Protection Score -->
-    <div class="protection-score" id="protectionScore">
-      <div class="protection-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <div class="protection-content">
-        <div class="protection-title">Protección de Reputación</div>
-        <div class="protection-value" id="protectionValue">-</div>
-        <div class="protection-desc" id="protectionDesc">Cargando...</div>
-      </div>
-    </div>
-
-    <div class="stats-grid" id="statsGrid">
-      <div class="stat-card">
-        <div class="stat-value" id="thisWeekTotal">-</div>
-        <div class="stat-label">Esta Semana</div>
-      </div>
-      <div class="stat-card highlight-green">
-        <div class="stat-value green" id="googleReviews">-</div>
-        <div class="stat-label">Enviados a Google</div>
-      </div>
-      <div class="stat-card highlight-red">
-        <div class="stat-value red" id="problemsCaught">-</div>
-        <div class="stat-label">Problemas Capturados</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="totalReviews">-</div>
-        <div class="stat-label">Total Histórico</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="activeStaff">-</div>
-        <div class="stat-label">Personal Activo</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="pendingFeedback">-</div>
-        <div class="stat-label">Pendientes</div>
-      </div>
-    </div>
+    <section class="stats-grid">
+      <article class="stat">
+        <div class="label">This Week</div>
+        <div class="value" id="thisWeekReviews">-</div>
+        <div class="hint" id="weekWindow">-</div>
+      </article>
+      <article class="stat">
+        <div class="label">Public Reviews</div>
+        <div class="value" id="googleReviews">-</div>
+        <div class="hint">Sent to Google profile</div>
+      </article>
+      <article class="stat">
+        <div class="label">Private Recoveries</div>
+        <div class="value" id="privateRecoveries">-</div>
+        <div class="hint">Captured for internal follow-up</div>
+      </article>
+      <article class="stat">
+        <div class="label">Avg Weekly Rating</div>
+        <div class="value" id="avgRating">-</div>
+        <div class="hint">Across all channels</div>
+      </article>
+      <article class="stat">
+        <div class="label">Conversion Rate</div>
+        <div class="value" id="conversionRate">-</div>
+        <div class="hint">Above review threshold</div>
+      </article>
+      <article class="stat">
+        <div class="label">Open Feedback</div>
+        <div class="value" id="pendingFeedback">-</div>
+        <div class="hint" id="activeStaff">-</div>
+      </article>
+    </section>
 
     <div class="main-grid">
-      <div class="card">
-        <h2 class="card-title">Clasificación</h2>
-        <p class="week-info" id="weekInfo">Cargando...</p>
-        <div id="leaderboardContainer">
-          <div class="loading">
-            <div class="spinner"></div>
-            Cargando datos...
-          </div>
-        </div>
-      </div>
+      <section class="card">
+        <h3>Team Leaderboard</h3>
+        <p class="meta">Weekly pace and all-time output by team member.</p>
+        <div class="table-wrap" id="leaderboardWrap"></div>
+      </section>
 
-      <div class="card">
-        <h2 class="card-title">Feedback Recibido</h2>
-        <div id="feedbackContainer">
-          <div class="loading">
-            <div class="spinner"></div>
-            Cargando feedback...
+      <section class="card">
+        <h3>Recent Guest Feedback</h3>
+        <p class="meta">Private comments captured below public threshold.</p>
+        <div class="feedback-list" id="feedbackWrap"></div>
+      </section>
+    </div>
+
+    <details class="card" id="advancedAnalytics" style="margin-top: 16px;">
+      <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="margin: 0;">Advanced Analytics</h3>
+        <span class="pill">Toggle</span>
+      </summary>
+      <p class="meta" style="margin-top: 8px;">Open to explore trend detail, channel mix, and rating distribution.</p>
+
+      <div class="main-grid" style="margin-top: 14px;">
+        <section class="card" style="margin: 0;">
+          <h3>14-Day Review Volume</h3>
+          <p class="meta">Blue bars represent daily review scans.</p>
+          <div id="trendWrap"></div>
+        </section>
+
+        <section class="card" style="margin: 0;">
+          <h3>Channel + Sentiment Mix</h3>
+          <p class="meta">Distribution of source channels and star ratings.</p>
+          <div class="split" style="margin-top: 12px;">
+            <div>
+              <h4 style="margin: 0 0 10px; font-family: var(--font-heading); color: var(--text-strong);">Channels</h4>
+              <div id="channelWrap" class="channel-grid"></div>
+            </div>
+            <div>
+              <h4 style="margin: 0 0 10px; font-family: var(--font-heading); color: var(--text-strong);">Ratings</h4>
+              <div id="ratingsWrap" class="channel-grid"></div>
+            </div>
           </div>
-        </div>
+        </section>
       </div>
+    </details>
+
+    <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="button ghost" id="resetDemoBtn">Reset Demo Dataset</button>
+      <a class="button ghost" href="review.html?card=AVA001">Open Sample Guest Flow</a>
+      <a class="button ghost" href="../index.html">Back to Marketing Site</a>
     </div>
   </div>
 
+  <script src="demo-mode.js"></script>
   <script>
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwyr195W62NX2PXpFgw_X2Zoizd4PONAKYeKxlTMBT_LylAhGrKEf2PZoqyc8n0gMAoWg/exec";
+    const ui = {
+      brandBadge: document.getElementById('brandBadge'),
+      brandTitle: document.getElementById('brandTitle'),
+      brandSubtitle: document.getElementById('brandSubtitle'),
+      thisWeekReviews: document.getElementById('thisWeekReviews'),
+      googleReviews: document.getElementById('googleReviews'),
+      privateRecoveries: document.getElementById('privateRecoveries'),
+      avgRating: document.getElementById('avgRating'),
+      conversionRate: document.getElementById('conversionRate'),
+      pendingFeedback: document.getElementById('pendingFeedback'),
+      activeStaff: document.getElementById('activeStaff'),
+      heroName: document.getElementById('heroName'),
+      heroMeta: document.getElementById('heroMeta'),
+      weekWindow: document.getElementById('weekWindow'),
+      leaderboardWrap: document.getElementById('leaderboardWrap'),
+      feedbackWrap: document.getElementById('feedbackWrap'),
+      trendWrap: document.getElementById('trendWrap'),
+      channelWrap: document.getElementById('channelWrap'),
+      ratingsWrap: document.getElementById('ratingsWrap')
+    };
 
-    let tvMode = false;
-
-    function toggleTVMode() {
-      tvMode = !tvMode;
-      document.body.classList.toggle('tv-mode', tvMode);
-
-      if (tvMode) {
-        // Hide non-essential elements for TV display
-        document.querySelector('.header-actions').style.display = 'none';
-        document.querySelector('.protection-score').style.display = 'none';
-        document.querySelector('.stats-grid').style.display = 'none';
-        document.querySelectorAll('.main-grid .card')[1].style.display = 'none'; // Hide feedback
-
-        // Make leaderboard full width and larger
-        document.querySelector('.main-grid').style.gridTemplateColumns = '1fr';
-        document.querySelector('.leaderboard-table').style.fontSize = '1.1rem';
-
-        // Enter fullscreen
-        if (document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen();
-        }
-      } else {
-        // Restore all elements
-        document.querySelector('.header-actions').style.display = '';
-        document.querySelector('.protection-score').style.display = '';
-        document.querySelector('.stats-grid').style.display = '';
-        document.querySelectorAll('.main-grid .card')[1].style.display = '';
-        document.querySelector('.main-grid').style.gridTemplateColumns = '';
-        document.querySelector('.leaderboard-table').style.fontSize = '';
-
-        // Exit fullscreen
-        if (document.exitFullscreen && document.fullscreenElement) {
-          document.exitFullscreen();
-        }
-      }
+    function renderThemeLabel() {
+      const current = RateTapDemo.getTheme();
+      document.getElementById('themeToggle').textContent =
+        current === 'dark' ? 'Switch to Light' : 'Switch to Dark';
     }
 
-    async function loadDashboard() {
-      try {
-        const response = await fetch(WEBHOOK_URL + '?action=getDashboard');
-        const data = await response.json();
-
-        if (data.error) {
-          throw new Error(data.error);
-        }
-
-        const fiveStarCount = data.stats.fiveStarCount || 0;
-        const problemsCaught = data.stats.totalReviews - fiveStarCount;
-
-        document.getElementById('thisWeekTotal').textContent = data.stats.thisWeekReviews;
-        document.getElementById('googleReviews').textContent = fiveStarCount;
-        document.getElementById('problemsCaught').textContent = problemsCaught > 0 ? problemsCaught : 0;
-        document.getElementById('totalReviews').textContent = data.stats.totalReviews;
-        document.getElementById('activeStaff').textContent = data.stats.activeStaff;
-        document.getElementById('pendingFeedback').textContent = data.stats.pendingFeedback;
-
-        const protectionRate = data.stats.totalReviews > 0
-          ? Math.round((fiveStarCount / data.stats.totalReviews) * 100)
-          : 100;
-        document.getElementById('protectionValue').textContent = protectionRate + '%';
-        document.getElementById('protectionDesc').textContent =
-          `${fiveStarCount} clientes satisfechos enviados a Google · ${problemsCaught > 0 ? problemsCaught : 0} problemas manejados en privado`;
-
-        const weekStart = new Date(data.stats.weekStart);
-        document.getElementById('weekInfo').textContent =
-          `Semana del ${weekStart.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}`;
-
-        if (data.leaderboard && data.leaderboard.length > 0) {
-          const leader = data.leaderboard[0];
-          if (leader.thisWeek > 0) {
-            document.getElementById('heroCard').style.display = 'block';
-            document.getElementById('heroName').textContent = leader.name;
-            document.getElementById('heroStats').textContent =
-              `${leader.thisWeek} reseñas esta semana · ${leader.avgRating || '-'} calificación promedio`;
-          }
-        }
-
-        renderLeaderboard(data.leaderboard);
-        renderFeedback(data.recentFeedback);
-
-      } catch (error) {
-        console.error('Error loading dashboard:', error);
-        document.getElementById('leaderboardContainer').innerHTML =
-          '<div class="empty-state">Error al cargar datos. Por favor actualiza.</div>';
-        document.getElementById('feedbackContainer').innerHTML =
-          '<div class="empty-state">Error al cargar feedback.</div>';
-      }
+    function stars(rating) {
+      const score = Math.max(0, Math.min(5, Number(rating) || 0));
+      return '★'.repeat(score) + '☆'.repeat(5 - score);
     }
 
-    function renderLeaderboard(leaderboard) {
-      const container = document.getElementById('leaderboardContainer');
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
 
-      if (!leaderboard || leaderboard.length === 0) {
-        container.innerHTML = '<div class="empty-state">Sin datos esta semana</div>';
+    function renderLeaderboard(items) {
+      if (!items || items.length === 0) {
+        ui.leaderboardWrap.innerHTML = '<p class="meta">No team data yet.</p>';
         return;
       }
 
       let html = `
-        <table class="leaderboard-table">
+        <table>
           <thead>
             <tr>
               <th>#</th>
-              <th>Nombre</th>
-              <th style="text-align:center">Semana</th>
-              <th style="text-align:center">Total</th>
-              <th style="text-align:center">Prom</th>
+              <th>Team Member</th>
+              <th style="text-align:center;">Week</th>
+              <th style="text-align:center;">All Time</th>
+              <th style="text-align:center;">Avg</th>
+              <th style="text-align:center;">Public %</th>
             </tr>
           </thead>
           <tbody>
       `;
 
-      leaderboard.forEach((staff, index) => {
+      items.forEach((item, index) => {
         const rank = index + 1;
-        const rankClass = rank <= 3 ? `rank-${rank}` : '';
-
+        const rankClass = rank === 1 ? 'rank-first' : rank === 2 ? 'rank-second' : rank === 3 ? 'rank-third' : '';
+        const safeName = escapeHtml(item.name);
         html += `
           <tr>
-            <td class="rank ${rankClass}">${rank}</td>
-            <td class="staff-name">${staff.name}</td>
-            <td class="week-count">${staff.thisWeek}</td>
-            <td style="text-align:center">${staff.allTime}</td>
-            <td class="avg-rating">${staff.avgRating || '-'}</td>
+            <td class="${rankClass}">${rank}</td>
+            <td>${safeName}${item.active ? '' : ' (inactive)'}</td>
+            <td style="text-align:center;">${item.thisWeek}</td>
+            <td style="text-align:center;">${item.allTime}</td>
+            <td style="text-align:center;">${item.avgRating}</td>
+            <td style="text-align:center;">${item.googleRate}%</td>
           </tr>
         `;
       });
 
       html += '</tbody></table>';
-      container.innerHTML = html;
+      ui.leaderboardWrap.innerHTML = html;
     }
 
-    function renderFeedback(feedback) {
-      const container = document.getElementById('feedbackContainer');
+    function statusClass(status) {
+      if (status === 'New') return 'new';
+      if (status === 'Contacted') return 'contacted';
+      return 'resolved';
+    }
 
-      if (!feedback || feedback.length === 0) {
-        container.innerHTML = '<div class="empty-state">Sin problemas por revisar</div>';
+    function renderFeedback(items) {
+      if (!items || items.length === 0) {
+        ui.feedbackWrap.innerHTML = '<p class="meta">No private feedback pending.</p>';
         return;
       }
 
-      let html = '<div class="feedback-list">';
-
-      feedback.forEach((item) => {
-        const stars = '★'.repeat(parseInt(item.rating) || 0) + '☆'.repeat(5 - (parseInt(item.rating) || 0));
-        const statusClass = item.status === 'New' ? 'status-new' :
-                           item.status === 'Contacted' ? 'status-contacted' : 'status-resolved';
-        const statusText = item.status === 'New' ? 'Nuevo' :
-                          item.status === 'Contacted' ? 'Contactado' : 'Resuelto';
-
-        html += `
-          <div class="feedback-item">
-            <div class="feedback-header">
-              <span class="feedback-rating">${stars}</span>
-              <span class="feedback-staff">${item.staffName || 'Desconocido'}</span>
-            </div>
-            <div class="feedback-text">"${item.feedback || 'Sin comentario'}"</div>
-            <div class="feedback-meta">
-              <span>${item.customerName || 'Anónimo'} · ${item.date || ''}</span>
-              <span class="status-badge ${statusClass}">${statusText}</span>
-            </div>
+      ui.feedbackWrap.innerHTML = items.map((item) => {
+        const safeFeedback = escapeHtml(item.feedback || 'No written comment.');
+        const safeCustomer = escapeHtml(item.customerName || 'Anonymous');
+        const safeStaff = escapeHtml(item.staffName || 'Unassigned');
+        return `
+        <article class="feedback-item">
+          <div class="head">
+            <span class="stars">${stars(item.rating)}</span>
+            <select data-feedback-id="${item.id}" class="feedback-status" style="max-width: 120px; padding: 6px 8px; font-size: 0.75rem;">
+              <option value="New" ${item.status === 'New' ? 'selected' : ''}>New</option>
+              <option value="Contacted" ${item.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="Resolved" ${item.status === 'Resolved' ? 'selected' : ''}>Resolved</option>
+            </select>
           </div>
-        `;
-      });
-
-      html += '</div>';
-      container.innerHTML = html;
+          <p class="body">"${safeFeedback}"</p>
+          <div class="foot">
+            <span>${safeCustomer} · ${safeStaff}</span>
+            <span class="badge ${statusClass(item.status)}">${item.status}</span>
+          </div>
+        </article>
+      `;
+      }).join('');
     }
 
-    loadDashboard();
-    setInterval(loadDashboard, 2 * 60 * 1000);
+    function renderTrend(points) {
+      if (!points || points.length === 0) {
+        ui.trendWrap.innerHTML = '<p class="meta">No trend data available.</p>';
+        return;
+      }
+
+      const maxVolume = Math.max(...points.map((point) => point.volume), 1);
+      const bars = points.map((point) => {
+        const height = Math.max(14, Math.round((point.volume / maxVolume) * 145));
+        return `
+          <div>
+            <div class="trend-bar" style="height:${height}px" title="${point.label}: ${point.volume} reviews"></div>
+            <div class="trend-label">${point.label}</div>
+          </div>
+        `;
+      }).join('');
+
+      ui.trendWrap.innerHTML = `<div class="trend-chart">${bars}</div>`;
+    }
+
+    function renderChannels(channels) {
+      const entries = Object.entries(channels || {}).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        ui.channelWrap.innerHTML = '<p class="meta">No channels captured.</p>';
+        return;
+      }
+
+      const total = entries.reduce((sum, entry) => sum + entry[1], 0) || 1;
+      ui.channelWrap.innerHTML = entries.map(([name, value]) => {
+        const pct = Math.round((value / total) * 100);
+        const safeName = escapeHtml(name);
+        return `
+          <div class="channel-item">
+            <div class="head"><span>${safeName}</span><strong>${value}</strong></div>
+            <div class="progress"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRatings(distribution) {
+      const ratings = [5, 4, 3, 2, 1].map((score) => [score, distribution?.[score] || 0]);
+      const maxValue = Math.max(...ratings.map((item) => item[1]), 1);
+
+      ui.ratingsWrap.innerHTML = ratings.map(([score, count]) => {
+        const pct = Math.round((count / maxValue) * 100);
+        return `
+          <div class="channel-item">
+            <div class="head"><span>${score} stars</span><strong>${count}</strong></div>
+            <div class="progress"><span style="width:${pct}%"></span></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDashboard() {
+      const data = RateTapDemo.getDashboardData();
+      const weekStart = new Date(data.stats.weekStart);
+
+      ui.brandBadge.textContent = data.business.logoText || 'RT';
+      ui.brandTitle.textContent = `${data.business.name} Demo`;
+      ui.brandSubtitle.textContent = `${data.business.subtitle} · ${data.business.location}`;
+
+      ui.thisWeekReviews.textContent = data.stats.thisWeekReviews;
+      ui.googleReviews.textContent = data.stats.googleReviews;
+      ui.privateRecoveries.textContent = data.stats.problemsCaught;
+      ui.avgRating.textContent = data.stats.averageRating.toFixed(1);
+      ui.conversionRate.textContent = `${data.stats.conversionRate}%`;
+      ui.pendingFeedback.textContent = data.stats.pendingFeedback;
+      ui.activeStaff.textContent = `${data.stats.activeStaff} active team members`;
+      ui.weekWindow.textContent = `Week of ${weekStart.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}`;
+
+      const leader = data.leaderboard[0];
+      if (leader) {
+        ui.heroName.textContent = leader.name;
+        ui.heroMeta.textContent = `${leader.thisWeek} reviews this week · ${leader.avgRating} average rating · ${leader.googleRate}% public-ready`;
+      } else {
+        ui.heroName.textContent = 'No data yet';
+        ui.heroMeta.textContent = 'Collect guest interactions to populate this view.';
+      }
+
+      renderLeaderboard(data.leaderboard);
+      renderFeedback(data.recentFeedback);
+      renderTrend(data.analytics.dailyTrend);
+      renderChannels(data.analytics.channelBreakdown);
+      renderRatings(data.analytics.ratingDistribution);
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      RateTapDemo.toggleTheme();
+      renderThemeLabel();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      renderDashboard();
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      const confirmed = window.confirm('Reset demo data to the original seeded sample?');
+      if (!confirmed) return;
+      RateTapDemo.resetDemoData();
+      renderDashboard();
+    });
+
+    ui.feedbackWrap.addEventListener('change', (event) => {
+      const target = event.target;
+      if (!target.classList.contains('feedback-status')) return;
+
+      const feedbackId = target.getAttribute('data-feedback-id');
+      const status = target.value;
+      const result = RateTapDemo.updateFeedbackStatus(feedbackId, status);
+      if (!result.success) {
+        alert(result.message || 'Could not update status.');
+      }
+      renderDashboard();
+    });
+
+    renderThemeLabel();
+    renderDashboard();
+    setInterval(renderDashboard, 90 * 1000);
   </script>
 </body>
 </html>

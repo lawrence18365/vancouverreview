@@ -1,313 +1,338 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes" />
-  <title>La Estancia · Feedback</title>
+  <title>Private Feedback | Harbor Blue Bistro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Antic+Didone&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo-ui.css">
   <style>
-    :root {
-      --bg: #0a0908;
-      --bg-gradient: radial-gradient(circle at top, #1c1a18 0%, #0e0d0c 55%, #050505 100%);
-      --card: rgba(12, 11, 10, 0.6);
-      --border: rgba(255, 214, 142, 0.25);
-      --gold: #e6c07b;
-      --text: #f5f1ea;
-      --muted: rgba(245, 241, 234, 0.7);
+    .feedback-shell {
+      width: min(860px, 100%);
+      margin: 0 auto;
     }
-    * {
-      box-sizing: border-box;
+
+    .feedback-card {
+      width: min(860px, 100%);
+      padding: 30px 28px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: feedback-rise 280ms ease-out both;
     }
-    html {
-      background: var(--bg);
-      overflow-x: hidden;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: var(--text);
-      padding: 20px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overscroll-behavior: none;
-      overflow-x: hidden;
-    }
-    .card {
-      width: min(520px, 100%);
-      background: linear-gradient(160deg, rgba(15,14,13,0.85), rgba(6,6,6,0.35));
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px 24px 22px;
-      text-align: center;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      animation: rise 600ms ease-out;
-    }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
+
+    @keyframes feedback-rise {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .logo {
-      width: 160px;
-      height: auto;
-      margin: 0 auto 16px;
-      display: block;
-      border-radius: 999px;
-      border: 1px solid rgba(230,192,123,0.28);
-      background: rgba(0,0,0,0.3);
+
+    .feedback-card::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -90px;
+      width: 360px;
+      height: 260px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 72%);
+      pointer-events: none;
     }
-    h1 {
-      font-family: 'Antic Didone', serif;
-      font-size: 1.3rem;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.5rem;
-      font-weight: 400;
+
+    .venue-line {
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-strong);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feedback-headline {
+      margin: 0;
+      font-size: clamp(1.95rem, 3.8vw, 2.75rem);
+      line-height: 1.08;
+      color: var(--text-strong);
+      letter-spacing: -0.03em;
+      font-weight: 760;
+    }
+
+    .feedback-subhead {
+      margin-top: 12px;
+      font-size: 1.03rem;
+      color: var(--text-body);
+      line-height: 1.45;
+      max-width: 720px;
+    }
+
+    .meta-row {
+      margin-top: 10px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: var(--panel);
+      color: var(--text-body);
+      font-size: 0.84rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease, transform 120ms ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      border-color: color-mix(in srgb, var(--accent) 44%, var(--line));
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: color-mix(in srgb, var(--accent) 56%, var(--line));
+      color: var(--accent-strong);
+    }
+
+    .micro-link {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .micro-link a {
+      color: var(--accent-strong);
+      text-decoration: none;
+      border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    .done-panel {
+      margin-top: 10px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      background: var(--panel-soft);
+      text-align: center;
+    }
+
+    .done-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent-ink);
+      background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 80%, #ffffff 20%) 0%, var(--accent) 100%);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .done-panel h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--text-strong);
+    }
+
+    .done-panel p {
+      margin: 8px 0 0;
+      color: var(--text-body);
       line-height: 1.4;
     }
-    p.subtitle {
-      margin-top: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 1.5rem;
-      font-weight: 400;
+
+    .done-micro {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
     }
-    .form-group {
-      margin-bottom: 1.2rem;
-      text-align: left;
+
+    .demo-preview {
+      margin-top: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      overflow: hidden;
     }
-    label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      background: rgba(0,0,0,0.4);
-      border: 1px solid rgba(230,192,123,0.3);
-      border-radius: 8px;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-      transition: all 0.2s;
-    }
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--gold);
-      background: rgba(0,0,0,0.5);
-    }
-    textarea {
-      resize: vertical;
-      min-height: 100px;
-    }
-    button {
-      width: 100%;
-      padding: 14px;
-      background: var(--gold);
-      color: #000;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 600;
+
+    .demo-preview summary {
+      padding: 10px 12px;
       cursor: pointer;
-      transition: all 0.2s;
-      margin-top: 1rem;
-      font-family: 'Montserrat', sans-serif;
-      letter-spacing: 0.02em;
+      font-weight: 700;
+      color: var(--text-body);
+      list-style: none;
     }
-    button:hover {
-      background: #f0d08c;
-      transform: translateY(-1px);
+
+    .demo-preview summary::-webkit-details-marker { display: none; }
+
+    .demo-preview pre {
+      margin: 0;
+      padding: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      color: var(--text-body);
+      background: var(--panel-soft);
     }
-    button:active {
-      transform: translateY(0);
-    }
-    button:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-    .rating-display {
-      display: inline-block;
-      margin-bottom: 1rem;
-      color: var(--gold);
-      font-size: 1.5rem;
-    }
-    .success-message {
-      display: none;
-      padding: 1rem;
-      background: rgba(76, 175, 80, 0.2);
-      border: 1px solid rgba(76, 175, 80, 0.4);
-      border-radius: 8px;
-      color: #8bc34a;
-      margin-bottom: 1rem;
-    }
-    .success-message.show {
-      display: block;
-    }
-    small {
-      display: block;
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      color: rgba(245, 241, 234, 0.45);
-      font-weight: 400;
-    }
-    @media (max-width: 460px) {
-      .card {
-        padding: 24px 18px 20px;
+
+    @media (max-width: 760px) {
+      .feedback-card {
+        padding: 20px 14px;
+        border-radius: 18px;
       }
-      h1 {
-        font-size: 1.15rem;
-        letter-spacing: 0.04em;
+
+      .feedback-headline {
+        font-size: clamp(1.66rem, 9vw, 2.12rem);
       }
-      p.subtitle {
-        font-size: 0.85rem;
+
+      .feedback-subhead {
+        font-size: 1rem;
       }
-      label {
-        font-size: 0.8rem;
+
+      .chip {
+        min-height: 40px;
       }
-      input, textarea {
-        font-size: 0.85rem;
-        padding: 12px;
+
+      textarea {
+        min-height: 104px;
       }
-      button {
-        font-size: 0.95rem;
+
+      .button {
+        min-height: 44px;
+      }
+
+      .done-panel {
         padding: 13px;
       }
     }
-    @media (max-width: 380px) {
-      h1 {
-        font-size: 1.05rem;
+
+    @media (max-width: 420px) {
+      .feedback-card {
+        padding: 18px 12px;
       }
-      p.subtitle {
-        font-size: 0.8rem;
+
+      .feedback-headline {
+        font-size: clamp(1.5rem, 10vw, 1.92rem);
       }
-    }
-    /* Touch optimization for mobile forms */
-    @media (hover: none) and (pointer: coarse) {
-      input, textarea {
-        font-size: 16px; /* Prevents iOS zoom on focus */
-      }
-      button {
-        min-height: 48px; /* iOS touch target */
+
+      .chip {
+        font-size: 0.86rem;
+        padding: 8px 10px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img
-      src="https://i.postimg.cc/9fNDSz30/ac9a437c-35df-4b6e-9baa-8d08558366de.jpg"
-      alt="La Estancia"
-      class="logo"
-    />
-    <h1>Gracias por tu honestidad</h1>
-    <div class="rating-display" id="ratingDisplay"></div>
-    <p class="subtitle">Tu opinión nos ayuda a mejorar. Por favor cuéntanos qué podemos hacer mejor.</p>
+  <div class="app-shell center-wrap">
+    <div class="feedback-shell">
+      <section class="card feedback-card">
+        <div id="feedbackEntry">
+          <h1 class="feedback-headline">Thank you — we're sorry it wasn't perfect.</h1>
+          <p class="feedback-subhead">Please tell us what happened.</p>
 
-    <div class="success-message" id="successMessage">
-      ¡Gracias! Tu feedback ha sido enviado. Lo revisaremos pronto.
+          <form id="feedbackForm" class="form-grid" style="margin-top: 16px;">
+            <textarea id="feedbackText" placeholder="Share any details you'd like us to know..."></textarea>
+            <button class="button primary" type="submit" id="submitBtn">Send</button>
+          </form>
+        </div>
+
+        <div id="doneSection" class="done-panel hidden">
+          <div class="done-icon" aria-hidden="true">✓</div>
+          <h2>Thank you.</h2>
+          <p>Your feedback has been sent privately to our manager.</p>
+          <p class="done-micro">We read every message.</p>
+
+          <details class="demo-preview" id="demoPreview">
+            <summary>Demo: Notification sent ▾</summary>
+            <pre id="notificationPreview"></pre>
+          </details>
+        </div>
+      </section>
     </div>
-
-    <form id="feedbackForm">
-      <div class="form-group">
-        <label for="name">Tu nombre (opcional)</label>
-        <input type="text" id="name" placeholder="Nombre">
-      </div>
-
-      <div class="form-group">
-        <label for="email">Email (opcional)</label>
-        <input type="email" id="email" placeholder="correo@ejemplo.com">
-      </div>
-
-      <div class="form-group">
-        <label for="feedback">¿Qué podemos mejorar? *</label>
-        <textarea id="feedback" placeholder="Cuéntanos tu experiencia..." required></textarea>
-      </div>
-
-      <button type="submit" id="submitBtn">Enviar Feedback</button>
-    </form>
-
-    <small>
-      Tu feedback es confidencial y será revisado por nuestro equipo de gerencia.
-    </small>
   </div>
 
+  <script src="demo-mode.js"></script>
   <script>
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwyr195W62NX2PXpFgw_X2Zoizd4PONAKYeKxlTMBT_LylAhGrKEf2PZoqyc8n0gMAoWg/exec";
-
-    // Get URL parameters
     const params = new URLSearchParams(window.location.search);
-    const rating = params.get('rating');
-    const cardCode = params.get('card');
-    const staffName = params.get('staff');
+    const rating = Math.max(1, Math.min(5, Number(params.get('rating') || 3)));
+    const cardCode = (params.get('card') || '').trim().toUpperCase();
+    const staffNameFromQuery = params.get('staff');
 
-    // Display rating
-    const ratingDisplay = document.getElementById('ratingDisplay');
-    if (rating) {
-      const stars = '★'.repeat(parseInt(rating)) + '☆'.repeat(5 - parseInt(rating));
-      ratingDisplay.textContent = stars;
+    const ui = {
+      feedbackEntry: document.getElementById('feedbackEntry'),
+      form: document.getElementById('feedbackForm'),
+      submitBtn: document.getElementById('submitBtn'),
+      feedbackText: document.getElementById('feedbackText'),
+      doneSection: document.getElementById('doneSection'),
+      notificationPreview: document.getElementById('notificationPreview')
+    };
+
+    function stars(value) {
+      return '★'.repeat(value) + '☆'.repeat(5 - value);
     }
 
-    // Handle form submission
-    const form = document.getElementById('feedbackForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const successMessage = document.getElementById('successMessage');
+    ui.feedbackText.addEventListener('input', () => {
+      ui.feedbackText.style.height = 'auto';
+      ui.feedbackText.style.height = `${Math.max(104, ui.feedbackText.scrollHeight)}px`;
+    });
 
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+    ui.form.addEventListener('submit', (event) => {
+      event.preventDefault();
 
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Enviando...';
+      ui.submitBtn.disabled = true;
+      ui.submitBtn.textContent = 'Sending...';
 
-      const feedbackData = {
-        type: 'feedback',
-        rating: rating,
-        cardCode: cardCode,
-        staffName: staffName,
-        customerName: document.getElementById('name').value,
-        customerEmail: document.getElementById('email').value,
-        feedback: document.getElementById('feedback').value,
-        timestamp: new Date().toISOString()
+      const payload = {
+        rating,
+        cardCode,
+        staffName: staffNameFromQuery || '',
+        issueCategory: '',
+        feedback: ui.feedbackText.value.trim(),
+        needsReply: false,
+        contactMethod: '',
+        contactValue: ''
       };
 
-      try {
-        // CORS-compatible: Using text/plain to avoid preflight requests
-        // redirect: "follow" is required for Google Apps Script
-        const response = await fetch(WEBHOOK_URL, {
-          redirect: "follow",
-          method: 'POST',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8',
-          },
-          body: JSON.stringify(feedbackData)
-        });
-
-        const responseText = await response.text();
-        console.log('Feedback submitted successfully:', responseText);
-
-        // Show success message
-        successMessage.classList.add('show');
-        form.style.display = 'none';
-
-      } catch (error) {
-        console.error('Error submitting feedback:', error);
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Error - Intentar de nuevo';
-        alert('Hubo un problema al enviar tu feedback. Por favor intenta de nuevo.');
+      const result = RateTapDemo.submitFeedback(payload);
+      if (!result.success) {
+        ui.submitBtn.disabled = false;
+        ui.submitBtn.textContent = 'Send';
+        alert(result.message || 'Could not send feedback.');
+        return;
       }
+
+      const preview = result.preview || {
+        channelLabel: 'Slack (preview)',
+        title: 'New Guest Feedback',
+        rating,
+        issue: 'General',
+        message: payload.feedback || 'No written message provided.',
+        replyRequested: 'No'
+      };
+
+      ui.notificationPreview.textContent = [
+        preview.channelLabel,
+        preview.title,
+        `Rating: ${preview.rating}/5`,
+        `Issue: ${preview.issue}`,
+        `Message: "${preview.message}"`,
+        `Reply requested: ${preview.replyRequested}`
+      ].join('\n');
+
+      ui.feedbackEntry.classList.add('hidden');
+      ui.doneSection.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
   </script>
 </body>
 </html>
